@@ -19,6 +19,16 @@ get_var() {
 
 services="$(get_var ADMIN_SERVICES) $(get_var MEDIA_SERVICES) $(get_var TORRENT_SERVICES) $(get_var VPN_SERVICES) $(get_var FINANCE_SERVICES) $(get_var UTIL_SERVICES) $(get_var IOT_SERVICES) $(get_var OTHER_SERVICES)"
 networks="$(get_var NETWORKS)"
+
+# Every listed service needs a compose file, otherwise `task all-up` stops at it.
+missing=0
+for s in $services; do
+  if [ ! -f "$root/docker/$s/docker-compose.yml" ]; then
+    echo "error: service '$s' is listed in Taskfile.yml but docker/$s/docker-compose.yml does not exist" >&2
+    missing=1
+  fi
+done
+[ "$missing" -eq 0 ] || exit 1
 volumes="$("$root/devops/list-volumes.sh")"
 
 emit() { # name desc target var value

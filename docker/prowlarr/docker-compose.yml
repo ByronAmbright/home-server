@@ -4,14 +4,14 @@ services:
     image: linuxserver/prowlarr:latest
     restart: unless-stopped
     environment:
+      - TZ=${TZ}
       - PUID=${PUID}
       - PGID=${PGID}
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - prowlarr-volume-config:/config
     network_mode: "container:gluetun"
-  
+
 volumes:
   prowlarr-volume-config:
     external: true

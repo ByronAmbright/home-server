@@ -1,18 +1,18 @@
 services:
   # Defines the Nextcloud service
   nextcloud:
-    image: linuxserver/nextcloud:latest 
+    image: linuxserver/nextcloud:latest
     container_name: nextcloud
     restart: unless-stopped
     networks:
       - docker-net
       - nextcloud-network-internal
     environment:
+      - TZ=${TZ}
       - PUID=${PUID}
       - PGID=${PGID}
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - nextcloud-volume-config:/config                                       # Volume for Nextcloud configuration files.
       - nextcloud-volume-data:/data                                            # Volume for Nextcloud data (e.g., user files).
       - ${NEXTCLOUD_EXTERNAL_STORAGE_DIRECTORY}:/external-data
@@ -29,9 +29,9 @@ services:
     restart: on-failure
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - nextcloud-mariadb-volume-data:/var/lib/mysql
     environment:
+      - TZ=${TZ}
       - MARIADB_ROOT_PASSWORD=${NEXTCLOUD_MARIADB_MYSQL_ROOT_PASSWORD}
       - MARIADB_DATABASE=${NEXTCLOUD_MARIADB_DATABASE_NAME}
       - MARIADB_USER=${NEXTCLOUD_MARIADB_DATABASE_USERNAME}

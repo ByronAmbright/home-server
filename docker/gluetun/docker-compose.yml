@@ -9,15 +9,15 @@ services:
       - /dev/net/tun
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - gluetun-volume-config:/gluetun
     environment:
+      - TZ=${TZ}
       - PUID=${PUID}
       - PGID=${PGID}
       - VPN_SERVICE_PROVIDER=${VPN_SERVICE_PROVIDER}
       - VPN_TYPE=${VPN_TYPE}
       - OPENVPN_USER=${OPENVPN_USER}
-      - OPENVPN_PASSWORD={OPENVPN_PASSWORD}
+      - OPENVPN_PASSWORD=${OPENVPN_PASSWORD}
       - WIREGUARD_MTU=1380
       - WIREGUARD_PUBLIC_KEY=${WIREGUARD_PUBLIC_KEY}
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
@@ -26,7 +26,6 @@ services:
     ports:
       - ${PORT_GLUETUN}:${PORT_GLUETUN}
       - ${PORT_GLUETUN}:${PORT_GLUETUN}/udp
-      - ${PORT_GLUETUN_HEALTH}:${PORT_GLUETUN_HEALTH}
       - "0.0.0.0:${PORT_QBITTORRENT}:${PORT_QBITTORRENT}"
       - "0.0.0.0:${PORT_QBITTORRENT}:${PORT_QBITTORRENT}/udp"
       - "0.0.0.0:${PORT_BAZARR}:${PORT_BAZARR}"

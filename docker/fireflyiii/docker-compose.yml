@@ -3,7 +3,7 @@ services:
     image: fireflyiii/core:latest
     hostname: app
     container_name: firefly_iii_core
-    restart: always
+    restart: unless-stopped
     volumes:
       - fireflyiii-volume-upload:/var/www/html/storage/upload
     env_file: .env
@@ -16,7 +16,7 @@ services:
     image: mariadb:lts
     hostname: db
     container_name: firefly_iii_db
-    restart: always
+    restart: unless-stopped
     env_file: .db.env
     networks:
       - firefly_iii
@@ -25,7 +25,7 @@ services:
   firefly-importer:
     image: fireflyiii/data-importer:latest
     hostname: firefly-importer
-    restart: always
+    restart: unless-stopped
     container_name: firefly_iii_importer
     networks:
       - firefly_iii
@@ -35,13 +35,15 @@ services:
     env_file: .importer.env
   cron:
     #
-    # To make this work, set STATIC_CRON_TOKEN in your .env file or as an environment variable and replace REPLACEME below
-    # The STATIC_CRON_TOKEN must be *exactly* 32 characters long
+    # Calls Firefly III's cron endpoint every night at 3am. STATIC_CRON_TOKEN is read from
+    # docker/fireflyiii/.env and must be *exactly* 32 characters long. `$$` stops docker compose
+    # from substituting it, so the container's shell fills it in from env_file.
     #
     image: alpine
-    restart: always
+    restart: unless-stopped
     container_name: firefly_iii_cron
-    command: sh -c "echo \"0 3 * * * wget -qO- http://firefly:8080/api/v1/cron/${STATIC_CRON_TOKEN}\" | crontab - && crond -f -L /dev/stdout"
+    command: sh -c "echo \"0 3 * * * wget -qO- http://firefly-app:8080/api/v1/cron/$$STATIC_CRON_TOKEN\" | crontab - && crond -f -L /dev/stdout"
+    env_file: .env
     networks:
       - firefly_iii
 

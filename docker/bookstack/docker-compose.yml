@@ -7,6 +7,7 @@ services:
       - docker-net
       - bookstack-internal
     environment:
+      - TZ=${TZ}
       - PUID=${PUID}
       - PGID=${PGID}
       - APP_URL=${BOOKSTACK_APP_URL}
@@ -19,7 +20,6 @@ services:
       - APP_DEFAULT_DARK_MODE=true # Enable dark mode by default
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - bookstack-volume-config:/config
     ports:
       - ${PORT_BOOKSTACK}:80
@@ -32,6 +32,7 @@ services:
     networks:
       - bookstack-internal
     environment:
+      - TZ=${TZ}
       - PUID=${PUID}
       - PGID=${PGID}
       - MYSQL_ROOT_PASSWORD=${BOOKSTACK_MARIADB_MYSQL_ROOT_PASSWORD}
@@ -40,7 +41,6 @@ services:
       - MYSQL_PASSWORD=${BOOKSTACK_MARIADB_DATABASE_PASSWORD}
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - bookstack-mariadb-volume-config:/config
 
 volumes:

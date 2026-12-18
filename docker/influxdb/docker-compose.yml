@@ -7,31 +7,65 @@ services:
       - docker-net
     ports:
       - ${PORT_INFLUX_DB}:8086
+    environment:
+      - TZ=${TZ}
     env_file:
       - influxdb.env
     volumes:
+      - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
       - influxdb-volume-db:/var/lib/influxdb2
-      - influxdb-volume-db-backups:/var/lib/influxdb2/backup
+      - influxdb-volume-db-backups:/backups                                   # Written by `task influxdb-backup`
 
   telegraf:
-    image: telegraf:latest
+    image: telegraf:1
     container_name: telegraf
     restart: unless-stopped
-    user: telegraf:${DOCKER_GID}
+    depends_on:
+      - influxdb
+      - docker-socket-proxy
+    env_file:
+      - telegraf.env
+    environment:
+      - TZ=${TZ}
+      # Read host metrics instead of the container's own
+      - HOST_ETC=/hostfs/etc
+      - HOST_PROC=/hostfs/proc
+      - HOST_SYS=/hostfs/sys
+      - HOST_VAR=/hostfs/var
+      - HOST_RUN=/hostfs/run
+      - HOST_MOUNT_PREFIX=/hostfs
     volumes:
-      - telegraf-volume-config:/etc/telegraf:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
+      - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro
+      - /:/hostfs:ro
     networks:
       - docker-net
+      - telegraf-docker-socket
+
+  # Read-only Docker API for Telegraf, so it does not need the Docker socket itself
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:latest
+    container_name: telegraf-docker-socket-proxy
+    restart: unless-stopped
+    environment:
+      - CONTAINERS=1
+      - INFO=1
+      - POST=0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - telegraf-docker-socket
 
 volumes:
-   influxdb-volume-db:
+  influxdb-volume-db:
     external: true
-   influxdb-volume-db-backups:
-    external: true
-   telegraf-volume-config:
+  influxdb-volume-db-backups:
     external: true
 
 networks:
   docker-net:
     external: true
+  telegraf-docker-socket:
+    name: telegraf-docker-socket
+    driver: bridge
+    internal: true

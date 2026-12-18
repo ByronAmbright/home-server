@@ -1,6 +1,8 @@
 [Unit]
 Description=Run Docker Containers At Startup
-After=network.target
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
 ConditionPathExists=/root/repos/home-server/devops/start-services-on-startup.sh
 
 [Service]
@@ -8,6 +10,7 @@ Type=oneshot
 ExecStart=/root/repos/home-server/devops/start-services-on-startup.sh
 User=root
 RemainAfterExit=yes
+TimeoutStartSec=15min
 
 [Install]
 WantedBy=multi-user.target

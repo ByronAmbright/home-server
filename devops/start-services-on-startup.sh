@@ -1,26 +1,22 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-CURRENT_DIR=$(cd "`dirname "$0"`" && pwd)
-REPO_ROOT=$(cd "$CURRENT_DIR"/.. && pwd)
-
-services_to_stop=()
-services_to_stop+=("actual")
-services_to_stop+=("calibre")
-services_to_stop+=("calibre-web")
-services_to_stop+=("fireflyiii")
-services_to_stop+=("minecraft")
-
-cd $REPO_ROOT
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 echo -e "\nREPO_ROOT: $REPO_ROOT"
-echo -e "\nCURRENT_DIR: $CURRENT_DIR"
-echo -e "\ndirname: $dirname"
 
+# Services that should not keep running after a reboot
+services_to_stop=(
+    actual
+    calibre
+    calibre-web
+    fireflyiii
+    minecraft
+)
 
 ./devops/start-all-services.sh
 
 echo -e "\nShutting down any services not meant to be started at startup"
-
 for service in "${services_to_stop[@]}"; do
-    task_down_command="$service-down"
-    task $task_down_command
+    task "$service-down"
 done

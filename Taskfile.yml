@@ -11,6 +11,7 @@ vars:
   COMPOSE: docker compose --env-file ./.env
   COMPOSE_FILE: docker-compose.yml
   BACKUP_DIR: '{{.ROOT_DIR}}/backups'
+  MOSQUITTO_IMAGE: eclipse-mosquitto:2
 
   NETWORKS: docker-net docker-vpn-net
 
@@ -20,8 +21,10 @@ vars:
   VPN_SERVICES: gluetun
   FINANCE_SERVICES: actual fireflyiii
   UTIL_SERVICES: speedtest-tracker speedtest-tracker-vpn
-  IOT_SERVICES: homeassistant mosquitto zigbee2mqtt zigbee2mqttassistant influxdb matter
+  IOT_SERVICES: homeassistant mosquitto zigbee2mqtt influxdb matter
   OTHER_SERVICES: personal-website bookstack nextcloud minecraft grafana
+  # MariaDB containers backed up by `task backup-all-databases`
+  DATABASE_CONTAINERS: bookstack-mariadb nextcloud-mariadb firefly_iii_db
   SERVICES_UNDER_VPN: jellyseerr radarr sonarr prowlarr bazarr flaresolverr qbittorrent speedtest-tracker-vpn
   ALL_SERVICES: >-
     {{.ADMIN_SERVICES}} {{.MEDIA_SERVICES}} {{.TORRENT_SERVICES}} {{.VPN_SERVICES}}
@@ -79,11 +82,11 @@ tasks:
       - '{{.COMPOSE}} -f docker/{{.c}}/{{.COMPOSE_FILE}} ps'
 
   clean:
-    desc: Clean all data of c=<container name> container
+    desc: Stop c=<container name> container and remove its orphaned containers (volumes are kept)
     requires: {vars: [c]}
     cmds:
-      - echo "Cleaning all data for container{{":"}} {{.c}}"
-      - '{{.COMPOSE}} -f docker/{{.c}}/{{.COMPOSE_FILE}} down'
+      - echo "Cleaning up container{{":"}} {{.c}}"
+      - '{{.COMPOSE}} -f docker/{{.c}}/{{.COMPOSE_FILE}} down --remove-orphans'
 
   restart:
     desc: Restart c=<container name> container
@@ -135,7 +138,7 @@ tasks:
     requires: {vars: [v, v1]}
     cmds:
       - echo "Copying volume from{{":"}} {{.v}} to {{.v1}}"
-      - docker run --rm -v {{.v}}:/original -v {{.v1}}:/migration ubuntu bash -c "cp -R /original/* /migration/"
+      - docker run --rm -v {{.v}}:/original -v {{.v1}}:/migration ubuntu bash -c "cp -a /original/. /migration/"
 
   volume-migrate-and-delete:
     desc: Copy v=<volume name> into v1=<volume name> and then delete the original volume
@@ -157,7 +160,29 @@ tasks:
     cmds:
       - echo "Making a .tar.gz of volume{{":"}} {{.v}} at {{.BACKUP_DIR}}/{{.v}}-backup.tar.gz"
       - {task: volume-migrate, vars: {v: '{{.v}}', v1: '{{.BACKUP_DIR}}/volumes/{{.v}}-backup'}}
-      - sudo tar -cvf {{.BACKUP_DIR}}/{{.v}}-backup.tar.gz {{.BACKUP_DIR}}/volumes/{{.v}}-backup
+      - sudo tar -czf {{.BACKUP_DIR}}/{{.v}}-backup.tar.gz -C {{.BACKUP_DIR}}/volumes {{.v}}-backup
+
+  db-dump:
+    desc: Dump the database of c=<MariaDB container name> into ./backups/databases (safe while running)
+    requires: {vars: [c]}
+    set: [pipefail]
+    cmds:
+      - echo "Dumping database of container{{":"}} {{.c}}"
+      - mkdir -p {{.BACKUP_DIR}}/databases
+      # The images use either MARIADB_* or MYSQL_* variable names, so try both.
+      - >-
+        docker exec {{.c}} sh -c '"$(command -v mariadb-dump || command -v mysqldump)"
+        --single-transaction --routines --triggers
+        -u"${MARIADB_USER:-$MYSQL_USER}" -p"${MARIADB_PASSWORD:-$MYSQL_PASSWORD}"
+        "${MARIADB_DATABASE:-$MYSQL_DATABASE}"'
+        | gzip > {{.BACKUP_DIR}}/databases/{{.c}}.sql.gz.partial
+      - mv {{.BACKUP_DIR}}/databases/{{.c}}.sql.gz.partial {{.BACKUP_DIR}}/databases/{{.c}}-$(date +%F_%H%M%S).sql.gz
+
+  influxdb-backup:
+    desc: Back up InfluxDB with `influx backup` into the influxdb-volume-db-backups volume
+    cmds:
+      - echo "Backing up InfluxDB"
+      - docker exec influxdb sh -c 'influx backup "/backups/$(date +%F_%H%M%S)" -t "$DOCKER_INFLUXDB_INIT_ADMIN_TOKEN"'
 
   network-create:
     desc: Create n=<network name> network
@@ -256,6 +281,12 @@ tasks:
   finance-restart: {desc: Restart finance services, cmds: [{for: {var: FINANCE_SERVICES, split: ' '}, task: restart, vars: {c: '{{.ITEM}}'}}]}
   finance-update-and-restart: {desc: Pull and restart finance services, cmds: [{for: {var: FINANCE_SERVICES, split: ' '}, task: update-and-restart, vars: {c: '{{.ITEM}}'}}]}
 
+  iot-up: {desc: Start IoT services, cmds: [{for: {var: IOT_SERVICES, split: ' '}, task: up, vars: {c: '{{.ITEM}}'}}]}
+  iot-down: {desc: Stop IoT services, cmds: [{for: {var: IOT_SERVICES, split: ' '}, task: down, vars: {c: '{{.ITEM}}'}}]}
+  iot-pull: {desc: Pull IoT service images, cmds: [{for: {var: IOT_SERVICES, split: ' '}, task: pull, vars: {c: '{{.ITEM}}'}}]}
+  iot-restart: {desc: Restart IoT services, cmds: [{for: {var: IOT_SERVICES, split: ' '}, task: restart, vars: {c: '{{.ITEM}}'}}]}
+  iot-update-and-restart: {desc: Pull and restart IoT services, cmds: [{for: {var: IOT_SERVICES, split: ' '}, task: update-and-restart, vars: {c: '{{.ITEM}}'}}]}
+
   other-up: {desc: Start other services, cmds: [{for: {var: OTHER_SERVICES, split: ' '}, task: up, vars: {c: '{{.ITEM}}'}}]}
   other-down: {desc: Stop other services, cmds: [{for: {var: OTHER_SERVICES, split: ' '}, task: down, vars: {c: '{{.ITEM}}'}}]}
   other-pull: {desc: Pull other service images, cmds: [{for: {var: OTHER_SERVICES, split: ' '}, task: pull, vars: {c: '{{.ITEM}}'}}]}
@@ -299,6 +330,14 @@ tasks:
       - for: {var: VOLUMES, split: ' '}
         task: volume-backup-and-tar
         vars: {v: '{{.ITEM}}'}
+
+  backup-all-databases:
+    desc: Dump every MariaDB database and back up InfluxDB
+    cmds:
+      - for: {var: DATABASE_CONTAINERS, split: ' '}
+        task: db-dump
+        vars: {c: '{{.ITEM}}'}
+      - task: influxdb-backup
 
   pull-ubuntu-image:
     desc: Pull the ubuntu image

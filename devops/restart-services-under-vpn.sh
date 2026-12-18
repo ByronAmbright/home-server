@@ -1,44 +1,40 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Restarts gluetun, waits until its built-in Docker healthcheck reports healthy, then
+# starts the services that share its network (network_mode: "container:gluetun").
+set -euo pipefail
 
-CURRENT_DIR=$(cd "`dirname "$0"`" && pwd)
-REPO_ROOT=$(cd "$CURRENT_DIR"/.. && pwd)
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 
-GLUETUN_READY_LOG="INFO \[ip getter\] Public IP address is"
-GLUETUN_LOGS_FILE_NAME="gluetun-docker-output.log"
+GLUETUN_CONTAINER=gluetun
+GLUETUN_TIMEOUT_SECONDS="${GLUETUN_TIMEOUT_SECONDS:-180}"
 
 echo -e "\nShutting down vpn and services under it if they are running"
-
 task services-under-vpn-down
 task vpn-down
 
 echo "Starting VPN"
-
 task vpn-up
 
-echo "Waiting for gluetun to be ready:"
-
+echo "Waiting up to ${GLUETUN_TIMEOUT_SECONDS}s for gluetun to be healthy"
+deadline=$((SECONDS + GLUETUN_TIMEOUT_SECONDS))
 while :; do
-
-    docker container logs gluetun > $GLUETUN_LOGS_FILE_NAME
-
-    if [ $? -eq 1 ]; then
-        echo "bad: $DOCKER_LOG_OUTPUT"
-        sleep 1
-        continue
+    status="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$GLUETUN_CONTAINER" 2>/dev/null || echo missing)"
+    case "$status" in
+        healthy) break ;;
+        # No healthcheck in the image: fall back to waiting for the public IP log line
+        none) docker logs "$GLUETUN_CONTAINER" 2>&1 | grep -q "Public IP address is" && break ;;
+    esac
+    if (( SECONDS >= deadline )); then
+        echo "error: $GLUETUN_CONTAINER is still '$status' after ${GLUETUN_TIMEOUT_SECONDS}s, not starting services under VPN" >&2
+        docker logs --tail 30 "$GLUETUN_CONTAINER" >&2 || true
+        exit 1
     fi
-
-    GREP_FOR_STRING=$(grep -m 1 "$GLUETUN_READY_LOG" $GLUETUN_LOGS_FILE_NAME)
-
-    if [[ $GREP_FOR_STRING != "" ]]; then
-        echo "Gluetun is ready with ip info:"
-        echo "$GREP_FOR_STRING"
-        rm -f ${GLUETUN_LOGS_FILE_NAME}
-       break;
-    fi
-
-    sleep 1
+    sleep 2
 done
 
-echo "Starting Services Under VPN"
+echo "Gluetun is healthy:"
+docker logs "$GLUETUN_CONTAINER" 2>&1 | grep "Public IP address is" | tail -n 1 || true
 
+echo "Starting Services Under VPN"
 task services-under-vpn-up

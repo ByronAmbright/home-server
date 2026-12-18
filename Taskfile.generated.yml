@@ -638,38 +638,6 @@ tasks:
     desc: Shell into zigbee2mqtt
     cmds:
       - {task: debug, vars: {c: 'zigbee2mqtt'}}
-  zigbee2mqttassistant-up:
-    desc: Start zigbee2mqttassistant
-    cmds:
-      - {task: up, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-down:
-    desc: Stop zigbee2mqttassistant
-    cmds:
-      - {task: down, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-pull:
-    desc: Pull zigbee2mqttassistant image
-    cmds:
-      - {task: pull, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-log:
-    desc: Show zigbee2mqttassistant logs
-    cmds:
-      - {task: logs, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-status:
-    desc: Show zigbee2mqttassistant status
-    cmds:
-      - {task: status, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-restart:
-    desc: Restart zigbee2mqttassistant
-    cmds:
-      - {task: restart, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-update-and-restart:
-    desc: Pull and restart zigbee2mqttassistant
-    cmds:
-      - {task: update-and-restart, vars: {c: 'zigbee2mqttassistant'}}
-  zigbee2mqttassistant-debug:
-    desc: Shell into zigbee2mqttassistant
-    cmds:
-      - {task: debug, vars: {c: 'zigbee2mqttassistant'}}
   influxdb-up:
     desc: Start influxdb
     cmds:
@@ -1614,26 +1582,6 @@ tasks:
     desc: Backup and tar volume speedtest-tracker-vpn-volume-keys
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'speedtest-tracker-vpn-volume-keys'}}
-  telegraf-volume-config-create:
-    desc: Create volume telegraf-volume-config
-    cmds:
-      - {task: volume-create, vars: {v: 'telegraf-volume-config'}}
-  telegraf-volume-config-remove:
-    desc: Remove volume telegraf-volume-config
-    cmds:
-      - {task: volume-remove, vars: {v: 'telegraf-volume-config'}}
-  telegraf-volume-config-inspect:
-    desc: Inspect volume telegraf-volume-config
-    cmds:
-      - {task: volume-inspect, vars: {v: 'telegraf-volume-config'}}
-  telegraf-volume-config-backup:
-    desc: Backup volume telegraf-volume-config
-    cmds:
-      - {task: volume-backup, vars: {v: 'telegraf-volume-config'}}
-  telegraf-volume-config-backup-and-tar:
-    desc: Backup and tar volume telegraf-volume-config
-    cmds:
-      - {task: volume-backup-and-tar, vars: {v: 'telegraf-volume-config'}}
   zigbee2mqtt-volume-data-create:
     desc: Create volume zigbee2mqtt-volume-data
     cmds:

@@ -3,12 +3,12 @@ services:
     container_name: grafana
     image: grafana/grafana:latest
     restart: unless-stopped
-    user: "0"
     networks:
       - docker-net
     ports:
-      - ${PORT_GRAFANA}:${PORT_GRAFANA}
+      - ${PORT_GRAFANA}:3000
     environment:
+      - TZ=${TZ}
       - GF_SECURITY_ALLOW_EMBEDDING=true  # use Grafana as iframe in Home Assistant
       - GF_AUTH_ANONYMOUS_ORG_NAME=Main Org.
       - GF_AUTH_ANONYMOUS_ENABLED=true
@@ -20,9 +20,9 @@ services:
       - grafana-volume-logs:/var/log/grafana
 
 volumes:
-   grafana-volume-data:
+  grafana-volume-data:
     external: true
-   grafana-volume-logs:
+  grafana-volume-logs:
     external: true
 
 networks:

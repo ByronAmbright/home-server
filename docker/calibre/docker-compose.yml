@@ -8,12 +8,12 @@ services:
     security_opt:
       - seccomp:unconfined
     environment:
+      - TZ=${TZ}
       - PUID=${PUID}
       - PGID=${PGID}
       - CUSTOM_PORT=${PORT_CALIBRE_DESKTOP_GUI}
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
-      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
       - calibre-volume-config:/config
       - ${CALIBRE_BOOKS_FOLDER_2}:/books
       - ${CALIBRE_IMPORT_FOLDER_2}:/import

@@ -1,20 +1,21 @@
 services:
- mosquitto:
+  mosquitto:
     container_name: mosquitto
-    image: eclipse-mosquitto
+    image: eclipse-mosquitto:2
     restart: unless-stopped
     networks:
       - docker-net
-    user: "1883"
+    user: "1883:1883"
+    environment:
+      - TZ=${TZ}
     ports:
-      - ${PORT_MOSQUITTO_MQTT}:1883 # Default MQTT port
-      - ${PORT_MOSQUITTO_MQTTS}:8883 # Default encrypted MQTT over TLS (MQTTS)
-      - ${PORT_MOSQUITTO_WEBSOCKETS}:9001 # WebSockets port
-      - ${PORT_MOSQUITTO_SECURE_WEBSOCKETS}:8081 # Default secure WebSocket (wss) connection port
+      - ${PORT_MOSQUITTO_MQTT}:1883 # MQTT. Published on the host because Home Assistant uses host networking
     volumes:
+      - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
       - mosquitto-volume-data:/mosquitto/data
       - mosquitto-volume-log:/mosquitto/log
-      - mosquitto-volume-config:/mosquitto/config
+      - mosquitto-volume-config:/mosquitto/config                             # Holds the password file
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
 volumes:
   mosquitto-volume-data:
@@ -23,7 +24,6 @@ volumes:
     external: true
   mosquitto-volume-config:
     external: true
-
 
 networks:
   docker-net:
