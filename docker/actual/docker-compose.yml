@@ -1,5 +1,6 @@
 services:
   actual-server:
+    profiles: [finance]
     image: 'actualbudget/actual-server:latest'
     container_name: actual-server
     networks:

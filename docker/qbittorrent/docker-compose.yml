@@ -1,5 +1,6 @@
 services:
   qbittorrent:
+    profiles: [torrent, services-under-vpn, autostart]
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
     restart: unless-stopped
@@ -14,7 +15,11 @@ services:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
       - qbittorrent-volume-config:/config
       - ${QBITTORRENT_DOWNLOADS_FOLDER}:/downloads
-    network_mode: "container:gluetun"
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # restart with gluetun so the shared network is never stale
 
 volumes:
   qbittorrent-volume-config:

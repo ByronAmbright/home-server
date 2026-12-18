@@ -1,5 +1,6 @@
 services:
   portainer:
+    profiles: [admin, autostart]
     image: portainer/portainer-ce:latest
     container_name: portainer
     restart: unless-stopped

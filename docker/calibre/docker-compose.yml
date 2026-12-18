@@ -1,5 +1,6 @@
 services:
   calibre:
+    profiles: [media]
     image: lscr.io/linuxserver/calibre:latest
     container_name: calibre
     restart: unless-stopped

@@ -1,5 +1,6 @@
 services:
   gluetun:
+    profiles: [vpn, autostart]
     image: qmcgaw/gluetun:latest
     container_name: gluetun
     hostname: gluetun

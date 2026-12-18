@@ -1,5 +1,6 @@
 services:
   speedtest-tracker:
+    profiles: [util, autostart]
     image: lscr.io/linuxserver/speedtest-tracker:latest
     container_name: speedtest-tracker
     hostname: speedtest-tracker

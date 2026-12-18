@@ -1,5 +1,6 @@
 services:
   firefly-app:
+    profiles: [finance]
     image: fireflyiii/core:latest
     hostname: app
     container_name: firefly_iii_core
@@ -13,6 +14,7 @@ services:
     depends_on:
       - db
   db:
+    profiles: [finance]
     image: mariadb:lts
     hostname: db
     container_name: firefly_iii_db
@@ -23,6 +25,7 @@ services:
     volumes:
       - fireflyiii-volume-db:/var/lib/mysql
   firefly-importer:
+    profiles: [finance]
     image: fireflyiii/data-importer:latest
     hostname: firefly-importer
     restart: unless-stopped
@@ -34,6 +37,7 @@ services:
       - firefly-app
     env_file: .importer.env
   cron:
+    profiles: [finance]
     #
     # Calls Firefly III's cron endpoint every night at 3am. STATIC_CRON_TOKEN is read from
     # docker/fireflyiii/.env and must be *exactly* 32 characters long. `$$` stops docker compose

@@ -1,5 +1,6 @@
 services:
   bazarr:
+    profiles: [media, services-under-vpn, autostart]
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
     environment:
@@ -20,7 +21,11 @@ services:
       - ${ANIMATED_TVSHOWS_FOLDER_2}:/data/animated-tv-shows2
       - ${ANIMATED_MOVIES_FOLDER_2}:/data/animated-movies2
     restart: unless-stopped
-    network_mode: "container:gluetun"
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # restart with gluetun so the shared network is never stale
 
 volumes:
   bazarr-volume-config:

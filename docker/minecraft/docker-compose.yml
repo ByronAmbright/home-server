@@ -1,5 +1,6 @@
 services:
   vanilla-minecraft-server:
+    profiles: [other]
     image: itzg/minecraft-server:latest
     container_name: vanilla-minecraft-server
     tty: true

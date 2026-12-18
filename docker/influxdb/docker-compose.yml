@@ -1,5 +1,6 @@
 services:
   influxdb:
+    profiles: [iot, autostart]
     container_name: influxdb
     image: influxdb:2
     restart: unless-stopped
@@ -17,6 +18,7 @@ services:
       - influxdb-volume-db-backups:/backups                                   # Written by `task influxdb-backup`
 
   telegraf:
+    profiles: [iot, autostart]
     image: telegraf:1
     container_name: telegraf
     restart: unless-stopped
@@ -44,6 +46,7 @@ services:
 
   # Read-only Docker API for Telegraf, so it does not need the Docker socket itself
   docker-socket-proxy:
+    profiles: [iot, autostart]
     image: tecnativa/docker-socket-proxy:latest
     container_name: telegraf-docker-socket-proxy
     restart: unless-stopped

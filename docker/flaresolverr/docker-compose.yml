@@ -1,5 +1,6 @@
 services:
   flaresolverr:
+    profiles: [media, services-under-vpn, autostart]
     image: flaresolverr/flaresolverr:latest
     container_name: flaresolverr
     restart: unless-stopped
@@ -9,4 +10,8 @@ services:
       - TZ=${TZ}
       - LOG_LEVEL=info
       - LOG_HTML=false
-    network_mode: "container:gluetun"
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # restart with gluetun so the shared network is never stale

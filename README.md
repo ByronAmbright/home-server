@@ -1,7 +1,12 @@
 # home-server
 
-Docker Compose files and scripts for my home server. Each service lives in
-`docker/<service>/docker-compose.yml` and is managed with [Task](https://taskfile.dev).
+Docker Compose files and scripts for my home server, managed with [Task](https://taskfile.dev).
+
+Each service lives in `docker/<folder>/docker-compose.yml`. The root `compose.yml` includes all of them
+as a single compose project, `home-server`, so services in different folders can depend on each other.
+Every service has `profiles`, which define the groups (`media`, `iot`, ...) and which services start at
+boot (`autostart`). Because of that, a bare `docker compose up` starts nothing: use the tasks below, or
+`docker compose --profile '*' <command> <service>`.
 
 ## Requirements
 
@@ -28,21 +33,35 @@ Docker Compose files and scripts for my home server. Each service lives in
    task mosquitto-passwd u=<user name>
    ```
 
-4. Start everything:
+4. Start the services:
 
    ```sh
-   ./devops/start-all-services.sh
+   task boot      # the services with the autostart profile
+   task all-up    # or everything
    ```
 
-5. Optional: start the services at boot with systemd. The unit expects the repo at `/root/repos/home-server`.
+5. Optional: start the services at boot, and check every 2 minutes that the services behind the VPN still
+   have a network (see below). The units expect the repo at `/root/repos/home-server`.
 
    ```sh
-   sudo cp devops/home-server-docker.service /etc/systemd/system/
+   sudo cp devops/home-server-docker.service devops/home-server-vpn-heal.service devops/home-server-vpn-heal.timer /etc/systemd/system/
+   sudo systemctl daemon-reload
    sudo systemctl enable home-server-docker.service
+   sudo systemctl enable --now home-server-vpn-heal.timer
    ```
 
-   At boot this runs `devops/start-services-on-startup.sh`, which starts everything and then stops the
-   services listed in `services_to_stop` in that script.
+   At boot this runs `task boot`, which stops the services without the `autostart` profile and starts
+   those with it.
+
+### Migrating from the per-folder layout
+
+Before `compose.yml` existed, each folder was its own compose project. Those containers use the same
+names, so remove them once before starting the new project (volumes are external and are kept):
+
+```sh
+task migrate-to-single-project
+task boot
+```
 
 ## Everyday commands
 
@@ -50,19 +69,24 @@ Run `task` to list every task. The most used ones:
 
 | Command | What it does |
 |---|---|
-| `task <service>-up`, `-down`, `-restart`, `-log`, `-status` | Manage one service, e.g. `task jellyfin-up` |
-| `task <service>-update-and-restart` | Pull the latest image and restart one service |
+| `task <folder>-up`, `-down`, `-restart`, `-log`, `-status` | Manage the services of one folder, e.g. `task jellyfin-up` |
+| `task <folder>-update-and-restart` | Pull the latest images and recreate one folder's services |
+| `task <group>-up`, `task <group>-down`, ... | The same for a profile: `admin`, `media`, `torrent`, `vpn`, `services-under-vpn`, `finance`, `util`, `iot`, `other`, `autostart` |
 | `task all-up`, `task all-down`, `task all-update-and-restart` | The same for every service |
-| `task media-up`, `task iot-up`, `task finance-up`, ... | The same for a group (see the `*_SERVICES` lists in `Taskfile.yml`) |
-| `task <service>-debug` | Open a shell inside a running container |
+| `task up c=<folder>`, `task up g=<group>` | The generic forms the tasks above call |
+| `task boot` | Stop the services without the `autostart` profile and start those with it |
+| `task <folder>-debug` | Open a shell inside a running container |
+
+Starting a service also starts what it depends on: `task radarr-up` starts gluetun first if it is not
+running, and waits until it is healthy.
 
 ### Adding a service
 
-1. Create `docker/<service>/docker-compose.yml`. Declare its volumes as `external: true`.
-2. Add the service name to one of the `*_SERVICES` lists in `Taskfile.yml`.
-3. Run `task generate`. It fails if a listed service has no compose file, and it regenerates
-   `Taskfile.generated.yml`, which holds the per-service tasks used for tab completion.
-4. Create its volumes with `task <volume>-create`.
+1. Create `docker/<folder>/docker-compose.yml`. Declare its volumes as `external: true`, and give every
+   service a one-line `profiles: [<group>, autostart]` (leave out `autostart` if it should not start at boot).
+2. Run `task generate`. It fails if a service has no profiles, and it regenerates `compose.yml` and
+   `Taskfile.generated.yml` (the per-folder and per-group tasks used for tab completion).
+3. Create its volumes with `task <volume>-create`.
 
 ## Networks
 
@@ -77,19 +101,19 @@ Home Assistant and the Matter server use host networking, which Home Assistant n
 
 ## Services behind the VPN
 
-These services use `network_mode: "container:gluetun"`, so all of their traffic goes through the VPN and
-their ports are published by the gluetun container:
+These services have the `services-under-vpn` profile and use `network_mode: "service:gluetun"`, so all of
+their traffic goes through the VPN and their ports are published by the gluetun container:
 
 `qbittorrent`, `radarr`, `sonarr`, `prowlarr`, `bazarr`, `jellyseerr`, `flaresolverr`, `speedtest-tracker-vpn`
 
-They lose their network whenever gluetun is recreated or restarted, so restart them together:
+They lose their network whenever gluetun is restarted or recreated. This is handled in two ways:
 
-```sh
-./devops/restart-services-under-vpn.sh
-```
-
-The script waits until gluetun's healthcheck reports healthy (3 minutes at most, change it with
-`GLUETUN_TIMEOUT_SECONDS`) before it starts the services.
+- They depend on gluetun with `condition: service_healthy` and `restart: true`. Compose starts them only
+  once gluetun is healthy, and restarts them whenever it restarts gluetun itself.
+- When Docker restarts gluetun on its own, for example after a crash, Compose is not involved.
+  `devops/heal-services-under-vpn.sh` finds the services that are left without a network, and restarts or
+  recreates them. It runs after every `task` up and restart, and every 2 minutes from
+  `home-server-vpn-heal.timer`. Run it by hand with `task heal-services-under-vpn`.
 
 ## Backups
 

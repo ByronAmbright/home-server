@@ -1,5 +1,6 @@
 services:
   bookstack:
+    profiles: [other, autostart]
     image: lscr.io/linuxserver/bookstack:latest
     container_name: bookstack
     restart: unless-stopped
@@ -26,6 +27,7 @@ services:
 
   # The container for the database which BookStack will use to store most of its core data/content.
   bookstack-mariadb:
+    profiles: [other, autostart]
     image: lscr.io/linuxserver/mariadb:11.4.4
     container_name: bookstack-mariadb
     restart: unless-stopped

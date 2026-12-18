@@ -1,5 +1,6 @@
 services:
   jellyfin:
+    profiles: [media, autostart]
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
     restart: unless-stopped

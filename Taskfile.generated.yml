@@ -2,66 +2,358 @@
 version: '3'
 
 tasks:
-  nginx-proxy-manager-up:
-    desc: Start nginx-proxy-manager
+  actual-up:
+    desc: Start actual
     cmds:
-      - {task: up, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-down:
-    desc: Stop nginx-proxy-manager
+      - {task: up, vars: {c: 'actual'}}
+  actual-down:
+    desc: Stop actual
     cmds:
-      - {task: down, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-pull:
-    desc: Pull nginx-proxy-manager image
+      - {task: down, vars: {c: 'actual'}}
+  actual-pull:
+    desc: Pull actual images
     cmds:
-      - {task: pull, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-log:
-    desc: Show nginx-proxy-manager logs
+      - {task: pull, vars: {c: 'actual'}}
+  actual-log:
+    desc: Show actual logs
     cmds:
-      - {task: logs, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-status:
-    desc: Show nginx-proxy-manager status
+      - {task: logs, vars: {c: 'actual'}}
+  actual-status:
+    desc: Show actual status
     cmds:
-      - {task: status, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-restart:
-    desc: Restart nginx-proxy-manager
+      - {task: status, vars: {c: 'actual'}}
+  actual-restart:
+    desc: Recreate actual
     cmds:
-      - {task: restart, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-update-and-restart:
-    desc: Pull and restart nginx-proxy-manager
+      - {task: restart, vars: {c: 'actual'}}
+  actual-update-and-restart:
+    desc: Pull and recreate actual
     cmds:
-      - {task: update-and-restart, vars: {c: 'nginx-proxy-manager'}}
-  nginx-proxy-manager-debug:
-    desc: Shell into nginx-proxy-manager
+      - {task: update-and-restart, vars: {c: 'actual'}}
+  actual-debug:
+    desc: Shell into actual
     cmds:
-      - {task: debug, vars: {c: 'nginx-proxy-manager'}}
-  portainer-up:
-    desc: Start portainer
+      - {task: debug, vars: {c: 'actual'}}
+  bazarr-up:
+    desc: Start bazarr
     cmds:
-      - {task: up, vars: {c: 'portainer'}}
-  portainer-down:
-    desc: Stop portainer
+      - {task: up, vars: {c: 'bazarr'}}
+  bazarr-down:
+    desc: Stop bazarr
     cmds:
-      - {task: down, vars: {c: 'portainer'}}
-  portainer-pull:
-    desc: Pull portainer image
+      - {task: down, vars: {c: 'bazarr'}}
+  bazarr-pull:
+    desc: Pull bazarr images
     cmds:
-      - {task: pull, vars: {c: 'portainer'}}
-  portainer-log:
-    desc: Show portainer logs
+      - {task: pull, vars: {c: 'bazarr'}}
+  bazarr-log:
+    desc: Show bazarr logs
     cmds:
-      - {task: logs, vars: {c: 'portainer'}}
-  portainer-status:
-    desc: Show portainer status
+      - {task: logs, vars: {c: 'bazarr'}}
+  bazarr-status:
+    desc: Show bazarr status
     cmds:
-      - {task: status, vars: {c: 'portainer'}}
-  portainer-restart:
-    desc: Restart portainer
+      - {task: status, vars: {c: 'bazarr'}}
+  bazarr-restart:
+    desc: Recreate bazarr
     cmds:
-      - {task: restart, vars: {c: 'portainer'}}
-  portainer-update-and-restart:
-    desc: Pull and restart portainer
+      - {task: restart, vars: {c: 'bazarr'}}
+  bazarr-update-and-restart:
+    desc: Pull and recreate bazarr
     cmds:
-      - {task: update-and-restart, vars: {c: 'portainer'}}
+      - {task: update-and-restart, vars: {c: 'bazarr'}}
+  bazarr-debug:
+    desc: Shell into bazarr
+    cmds:
+      - {task: debug, vars: {c: 'bazarr'}}
+  bookstack-up:
+    desc: Start bookstack
+    cmds:
+      - {task: up, vars: {c: 'bookstack'}}
+  bookstack-down:
+    desc: Stop bookstack
+    cmds:
+      - {task: down, vars: {c: 'bookstack'}}
+  bookstack-pull:
+    desc: Pull bookstack images
+    cmds:
+      - {task: pull, vars: {c: 'bookstack'}}
+  bookstack-log:
+    desc: Show bookstack logs
+    cmds:
+      - {task: logs, vars: {c: 'bookstack'}}
+  bookstack-status:
+    desc: Show bookstack status
+    cmds:
+      - {task: status, vars: {c: 'bookstack'}}
+  bookstack-restart:
+    desc: Recreate bookstack
+    cmds:
+      - {task: restart, vars: {c: 'bookstack'}}
+  bookstack-update-and-restart:
+    desc: Pull and recreate bookstack
+    cmds:
+      - {task: update-and-restart, vars: {c: 'bookstack'}}
+  bookstack-debug:
+    desc: Shell into bookstack
+    cmds:
+      - {task: debug, vars: {c: 'bookstack'}}
+  calibre-web-up:
+    desc: Start calibre-web
+    cmds:
+      - {task: up, vars: {c: 'calibre-web'}}
+  calibre-web-down:
+    desc: Stop calibre-web
+    cmds:
+      - {task: down, vars: {c: 'calibre-web'}}
+  calibre-web-pull:
+    desc: Pull calibre-web images
+    cmds:
+      - {task: pull, vars: {c: 'calibre-web'}}
+  calibre-web-log:
+    desc: Show calibre-web logs
+    cmds:
+      - {task: logs, vars: {c: 'calibre-web'}}
+  calibre-web-status:
+    desc: Show calibre-web status
+    cmds:
+      - {task: status, vars: {c: 'calibre-web'}}
+  calibre-web-restart:
+    desc: Recreate calibre-web
+    cmds:
+      - {task: restart, vars: {c: 'calibre-web'}}
+  calibre-web-update-and-restart:
+    desc: Pull and recreate calibre-web
+    cmds:
+      - {task: update-and-restart, vars: {c: 'calibre-web'}}
+  calibre-web-debug:
+    desc: Shell into calibre-web
+    cmds:
+      - {task: debug, vars: {c: 'calibre-web'}}
+  calibre-up:
+    desc: Start calibre
+    cmds:
+      - {task: up, vars: {c: 'calibre'}}
+  calibre-down:
+    desc: Stop calibre
+    cmds:
+      - {task: down, vars: {c: 'calibre'}}
+  calibre-pull:
+    desc: Pull calibre images
+    cmds:
+      - {task: pull, vars: {c: 'calibre'}}
+  calibre-log:
+    desc: Show calibre logs
+    cmds:
+      - {task: logs, vars: {c: 'calibre'}}
+  calibre-status:
+    desc: Show calibre status
+    cmds:
+      - {task: status, vars: {c: 'calibre'}}
+  calibre-restart:
+    desc: Recreate calibre
+    cmds:
+      - {task: restart, vars: {c: 'calibre'}}
+  calibre-update-and-restart:
+    desc: Pull and recreate calibre
+    cmds:
+      - {task: update-and-restart, vars: {c: 'calibre'}}
+  calibre-debug:
+    desc: Shell into calibre
+    cmds:
+      - {task: debug, vars: {c: 'calibre'}}
+  fireflyiii-up:
+    desc: Start fireflyiii
+    cmds:
+      - {task: up, vars: {c: 'fireflyiii'}}
+  fireflyiii-down:
+    desc: Stop fireflyiii
+    cmds:
+      - {task: down, vars: {c: 'fireflyiii'}}
+  fireflyiii-pull:
+    desc: Pull fireflyiii images
+    cmds:
+      - {task: pull, vars: {c: 'fireflyiii'}}
+  fireflyiii-log:
+    desc: Show fireflyiii logs
+    cmds:
+      - {task: logs, vars: {c: 'fireflyiii'}}
+  fireflyiii-status:
+    desc: Show fireflyiii status
+    cmds:
+      - {task: status, vars: {c: 'fireflyiii'}}
+  fireflyiii-restart:
+    desc: Recreate fireflyiii
+    cmds:
+      - {task: restart, vars: {c: 'fireflyiii'}}
+  fireflyiii-update-and-restart:
+    desc: Pull and recreate fireflyiii
+    cmds:
+      - {task: update-and-restart, vars: {c: 'fireflyiii'}}
+  fireflyiii-debug:
+    desc: Shell into fireflyiii
+    cmds:
+      - {task: debug, vars: {c: 'fireflyiii'}}
+  flaresolverr-up:
+    desc: Start flaresolverr
+    cmds:
+      - {task: up, vars: {c: 'flaresolverr'}}
+  flaresolverr-down:
+    desc: Stop flaresolverr
+    cmds:
+      - {task: down, vars: {c: 'flaresolverr'}}
+  flaresolverr-pull:
+    desc: Pull flaresolverr images
+    cmds:
+      - {task: pull, vars: {c: 'flaresolverr'}}
+  flaresolverr-log:
+    desc: Show flaresolverr logs
+    cmds:
+      - {task: logs, vars: {c: 'flaresolverr'}}
+  flaresolverr-status:
+    desc: Show flaresolverr status
+    cmds:
+      - {task: status, vars: {c: 'flaresolverr'}}
+  flaresolverr-restart:
+    desc: Recreate flaresolverr
+    cmds:
+      - {task: restart, vars: {c: 'flaresolverr'}}
+  flaresolverr-update-and-restart:
+    desc: Pull and recreate flaresolverr
+    cmds:
+      - {task: update-and-restart, vars: {c: 'flaresolverr'}}
+  flaresolverr-debug:
+    desc: Shell into flaresolverr
+    cmds:
+      - {task: debug, vars: {c: 'flaresolverr'}}
+  gluetun-up:
+    desc: Start gluetun
+    cmds:
+      - {task: up, vars: {c: 'gluetun'}}
+  gluetun-down:
+    desc: Stop gluetun
+    cmds:
+      - {task: down, vars: {c: 'gluetun'}}
+  gluetun-pull:
+    desc: Pull gluetun images
+    cmds:
+      - {task: pull, vars: {c: 'gluetun'}}
+  gluetun-log:
+    desc: Show gluetun logs
+    cmds:
+      - {task: logs, vars: {c: 'gluetun'}}
+  gluetun-status:
+    desc: Show gluetun status
+    cmds:
+      - {task: status, vars: {c: 'gluetun'}}
+  gluetun-restart:
+    desc: Recreate gluetun
+    cmds:
+      - {task: restart, vars: {c: 'gluetun'}}
+  gluetun-update-and-restart:
+    desc: Pull and recreate gluetun
+    cmds:
+      - {task: update-and-restart, vars: {c: 'gluetun'}}
+  gluetun-debug:
+    desc: Shell into gluetun
+    cmds:
+      - {task: debug, vars: {c: 'gluetun'}}
+  grafana-up:
+    desc: Start grafana
+    cmds:
+      - {task: up, vars: {c: 'grafana'}}
+  grafana-down:
+    desc: Stop grafana
+    cmds:
+      - {task: down, vars: {c: 'grafana'}}
+  grafana-pull:
+    desc: Pull grafana images
+    cmds:
+      - {task: pull, vars: {c: 'grafana'}}
+  grafana-log:
+    desc: Show grafana logs
+    cmds:
+      - {task: logs, vars: {c: 'grafana'}}
+  grafana-status:
+    desc: Show grafana status
+    cmds:
+      - {task: status, vars: {c: 'grafana'}}
+  grafana-restart:
+    desc: Recreate grafana
+    cmds:
+      - {task: restart, vars: {c: 'grafana'}}
+  grafana-update-and-restart:
+    desc: Pull and recreate grafana
+    cmds:
+      - {task: update-and-restart, vars: {c: 'grafana'}}
+  grafana-debug:
+    desc: Shell into grafana
+    cmds:
+      - {task: debug, vars: {c: 'grafana'}}
+  homeassistant-up:
+    desc: Start homeassistant
+    cmds:
+      - {task: up, vars: {c: 'homeassistant'}}
+  homeassistant-down:
+    desc: Stop homeassistant
+    cmds:
+      - {task: down, vars: {c: 'homeassistant'}}
+  homeassistant-pull:
+    desc: Pull homeassistant images
+    cmds:
+      - {task: pull, vars: {c: 'homeassistant'}}
+  homeassistant-log:
+    desc: Show homeassistant logs
+    cmds:
+      - {task: logs, vars: {c: 'homeassistant'}}
+  homeassistant-status:
+    desc: Show homeassistant status
+    cmds:
+      - {task: status, vars: {c: 'homeassistant'}}
+  homeassistant-restart:
+    desc: Recreate homeassistant
+    cmds:
+      - {task: restart, vars: {c: 'homeassistant'}}
+  homeassistant-update-and-restart:
+    desc: Pull and recreate homeassistant
+    cmds:
+      - {task: update-and-restart, vars: {c: 'homeassistant'}}
+  homeassistant-debug:
+    desc: Shell into homeassistant
+    cmds:
+      - {task: debug, vars: {c: 'homeassistant'}}
+  influxdb-up:
+    desc: Start influxdb
+    cmds:
+      - {task: up, vars: {c: 'influxdb'}}
+  influxdb-down:
+    desc: Stop influxdb
+    cmds:
+      - {task: down, vars: {c: 'influxdb'}}
+  influxdb-pull:
+    desc: Pull influxdb images
+    cmds:
+      - {task: pull, vars: {c: 'influxdb'}}
+  influxdb-log:
+    desc: Show influxdb logs
+    cmds:
+      - {task: logs, vars: {c: 'influxdb'}}
+  influxdb-status:
+    desc: Show influxdb status
+    cmds:
+      - {task: status, vars: {c: 'influxdb'}}
+  influxdb-restart:
+    desc: Recreate influxdb
+    cmds:
+      - {task: restart, vars: {c: 'influxdb'}}
+  influxdb-update-and-restart:
+    desc: Pull and recreate influxdb
+    cmds:
+      - {task: update-and-restart, vars: {c: 'influxdb'}}
+  influxdb-debug:
+    desc: Shell into influxdb
+    cmds:
+      - {task: debug, vars: {c: 'influxdb'}}
   jellyfin-up:
     desc: Start jellyfin
     cmds:
@@ -71,7 +363,7 @@ tasks:
     cmds:
       - {task: down, vars: {c: 'jellyfin'}}
   jellyfin-pull:
-    desc: Pull jellyfin image
+    desc: Pull jellyfin images
     cmds:
       - {task: pull, vars: {c: 'jellyfin'}}
   jellyfin-log:
@@ -83,11 +375,11 @@ tasks:
     cmds:
       - {task: status, vars: {c: 'jellyfin'}}
   jellyfin-restart:
-    desc: Restart jellyfin
+    desc: Recreate jellyfin
     cmds:
       - {task: restart, vars: {c: 'jellyfin'}}
   jellyfin-update-and-restart:
-    desc: Pull and restart jellyfin
+    desc: Pull and recreate jellyfin
     cmds:
       - {task: update-and-restart, vars: {c: 'jellyfin'}}
   jellyfin-debug:
@@ -103,7 +395,7 @@ tasks:
     cmds:
       - {task: down, vars: {c: 'jellyseerr'}}
   jellyseerr-pull:
-    desc: Pull jellyseerr image
+    desc: Pull jellyseerr images
     cmds:
       - {task: pull, vars: {c: 'jellyseerr'}}
   jellyseerr-log:
@@ -115,17 +407,301 @@ tasks:
     cmds:
       - {task: status, vars: {c: 'jellyseerr'}}
   jellyseerr-restart:
-    desc: Restart jellyseerr
+    desc: Recreate jellyseerr
     cmds:
       - {task: restart, vars: {c: 'jellyseerr'}}
   jellyseerr-update-and-restart:
-    desc: Pull and restart jellyseerr
+    desc: Pull and recreate jellyseerr
     cmds:
       - {task: update-and-restart, vars: {c: 'jellyseerr'}}
   jellyseerr-debug:
     desc: Shell into jellyseerr
     cmds:
       - {task: debug, vars: {c: 'jellyseerr'}}
+  matter-up:
+    desc: Start matter
+    cmds:
+      - {task: up, vars: {c: 'matter'}}
+  matter-down:
+    desc: Stop matter
+    cmds:
+      - {task: down, vars: {c: 'matter'}}
+  matter-pull:
+    desc: Pull matter images
+    cmds:
+      - {task: pull, vars: {c: 'matter'}}
+  matter-log:
+    desc: Show matter logs
+    cmds:
+      - {task: logs, vars: {c: 'matter'}}
+  matter-status:
+    desc: Show matter status
+    cmds:
+      - {task: status, vars: {c: 'matter'}}
+  matter-restart:
+    desc: Recreate matter
+    cmds:
+      - {task: restart, vars: {c: 'matter'}}
+  matter-update-and-restart:
+    desc: Pull and recreate matter
+    cmds:
+      - {task: update-and-restart, vars: {c: 'matter'}}
+  matter-debug:
+    desc: Shell into matter
+    cmds:
+      - {task: debug, vars: {c: 'matter'}}
+  minecraft-up:
+    desc: Start minecraft
+    cmds:
+      - {task: up, vars: {c: 'minecraft'}}
+  minecraft-down:
+    desc: Stop minecraft
+    cmds:
+      - {task: down, vars: {c: 'minecraft'}}
+  minecraft-pull:
+    desc: Pull minecraft images
+    cmds:
+      - {task: pull, vars: {c: 'minecraft'}}
+  minecraft-log:
+    desc: Show minecraft logs
+    cmds:
+      - {task: logs, vars: {c: 'minecraft'}}
+  minecraft-status:
+    desc: Show minecraft status
+    cmds:
+      - {task: status, vars: {c: 'minecraft'}}
+  minecraft-restart:
+    desc: Recreate minecraft
+    cmds:
+      - {task: restart, vars: {c: 'minecraft'}}
+  minecraft-update-and-restart:
+    desc: Pull and recreate minecraft
+    cmds:
+      - {task: update-and-restart, vars: {c: 'minecraft'}}
+  minecraft-debug:
+    desc: Shell into minecraft
+    cmds:
+      - {task: debug, vars: {c: 'minecraft'}}
+  mosquitto-up:
+    desc: Start mosquitto
+    cmds:
+      - {task: up, vars: {c: 'mosquitto'}}
+  mosquitto-down:
+    desc: Stop mosquitto
+    cmds:
+      - {task: down, vars: {c: 'mosquitto'}}
+  mosquitto-pull:
+    desc: Pull mosquitto images
+    cmds:
+      - {task: pull, vars: {c: 'mosquitto'}}
+  mosquitto-log:
+    desc: Show mosquitto logs
+    cmds:
+      - {task: logs, vars: {c: 'mosquitto'}}
+  mosquitto-status:
+    desc: Show mosquitto status
+    cmds:
+      - {task: status, vars: {c: 'mosquitto'}}
+  mosquitto-restart:
+    desc: Recreate mosquitto
+    cmds:
+      - {task: restart, vars: {c: 'mosquitto'}}
+  mosquitto-update-and-restart:
+    desc: Pull and recreate mosquitto
+    cmds:
+      - {task: update-and-restart, vars: {c: 'mosquitto'}}
+  mosquitto-debug:
+    desc: Shell into mosquitto
+    cmds:
+      - {task: debug, vars: {c: 'mosquitto'}}
+  nextcloud-up:
+    desc: Start nextcloud
+    cmds:
+      - {task: up, vars: {c: 'nextcloud'}}
+  nextcloud-down:
+    desc: Stop nextcloud
+    cmds:
+      - {task: down, vars: {c: 'nextcloud'}}
+  nextcloud-pull:
+    desc: Pull nextcloud images
+    cmds:
+      - {task: pull, vars: {c: 'nextcloud'}}
+  nextcloud-log:
+    desc: Show nextcloud logs
+    cmds:
+      - {task: logs, vars: {c: 'nextcloud'}}
+  nextcloud-status:
+    desc: Show nextcloud status
+    cmds:
+      - {task: status, vars: {c: 'nextcloud'}}
+  nextcloud-restart:
+    desc: Recreate nextcloud
+    cmds:
+      - {task: restart, vars: {c: 'nextcloud'}}
+  nextcloud-update-and-restart:
+    desc: Pull and recreate nextcloud
+    cmds:
+      - {task: update-and-restart, vars: {c: 'nextcloud'}}
+  nextcloud-debug:
+    desc: Shell into nextcloud
+    cmds:
+      - {task: debug, vars: {c: 'nextcloud'}}
+  nginx-proxy-manager-up:
+    desc: Start nginx-proxy-manager
+    cmds:
+      - {task: up, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-down:
+    desc: Stop nginx-proxy-manager
+    cmds:
+      - {task: down, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-pull:
+    desc: Pull nginx-proxy-manager images
+    cmds:
+      - {task: pull, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-log:
+    desc: Show nginx-proxy-manager logs
+    cmds:
+      - {task: logs, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-status:
+    desc: Show nginx-proxy-manager status
+    cmds:
+      - {task: status, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-restart:
+    desc: Recreate nginx-proxy-manager
+    cmds:
+      - {task: restart, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-update-and-restart:
+    desc: Pull and recreate nginx-proxy-manager
+    cmds:
+      - {task: update-and-restart, vars: {c: 'nginx-proxy-manager'}}
+  nginx-proxy-manager-debug:
+    desc: Shell into nginx-proxy-manager
+    cmds:
+      - {task: debug, vars: {c: 'nginx-proxy-manager'}}
+  personal-website-up:
+    desc: Start personal-website
+    cmds:
+      - {task: up, vars: {c: 'personal-website'}}
+  personal-website-down:
+    desc: Stop personal-website
+    cmds:
+      - {task: down, vars: {c: 'personal-website'}}
+  personal-website-pull:
+    desc: Pull personal-website images
+    cmds:
+      - {task: pull, vars: {c: 'personal-website'}}
+  personal-website-log:
+    desc: Show personal-website logs
+    cmds:
+      - {task: logs, vars: {c: 'personal-website'}}
+  personal-website-status:
+    desc: Show personal-website status
+    cmds:
+      - {task: status, vars: {c: 'personal-website'}}
+  personal-website-restart:
+    desc: Recreate personal-website
+    cmds:
+      - {task: restart, vars: {c: 'personal-website'}}
+  personal-website-update-and-restart:
+    desc: Pull and recreate personal-website
+    cmds:
+      - {task: update-and-restart, vars: {c: 'personal-website'}}
+  personal-website-debug:
+    desc: Shell into personal-website
+    cmds:
+      - {task: debug, vars: {c: 'personal-website'}}
+  portainer-up:
+    desc: Start portainer
+    cmds:
+      - {task: up, vars: {c: 'portainer'}}
+  portainer-down:
+    desc: Stop portainer
+    cmds:
+      - {task: down, vars: {c: 'portainer'}}
+  portainer-pull:
+    desc: Pull portainer images
+    cmds:
+      - {task: pull, vars: {c: 'portainer'}}
+  portainer-log:
+    desc: Show portainer logs
+    cmds:
+      - {task: logs, vars: {c: 'portainer'}}
+  portainer-status:
+    desc: Show portainer status
+    cmds:
+      - {task: status, vars: {c: 'portainer'}}
+  portainer-restart:
+    desc: Recreate portainer
+    cmds:
+      - {task: restart, vars: {c: 'portainer'}}
+  portainer-update-and-restart:
+    desc: Pull and recreate portainer
+    cmds:
+      - {task: update-and-restart, vars: {c: 'portainer'}}
+  prowlarr-up:
+    desc: Start prowlarr
+    cmds:
+      - {task: up, vars: {c: 'prowlarr'}}
+  prowlarr-down:
+    desc: Stop prowlarr
+    cmds:
+      - {task: down, vars: {c: 'prowlarr'}}
+  prowlarr-pull:
+    desc: Pull prowlarr images
+    cmds:
+      - {task: pull, vars: {c: 'prowlarr'}}
+  prowlarr-log:
+    desc: Show prowlarr logs
+    cmds:
+      - {task: logs, vars: {c: 'prowlarr'}}
+  prowlarr-status:
+    desc: Show prowlarr status
+    cmds:
+      - {task: status, vars: {c: 'prowlarr'}}
+  prowlarr-restart:
+    desc: Recreate prowlarr
+    cmds:
+      - {task: restart, vars: {c: 'prowlarr'}}
+  prowlarr-update-and-restart:
+    desc: Pull and recreate prowlarr
+    cmds:
+      - {task: update-and-restart, vars: {c: 'prowlarr'}}
+  prowlarr-debug:
+    desc: Shell into prowlarr
+    cmds:
+      - {task: debug, vars: {c: 'prowlarr'}}
+  qbittorrent-up:
+    desc: Start qbittorrent
+    cmds:
+      - {task: up, vars: {c: 'qbittorrent'}}
+  qbittorrent-down:
+    desc: Stop qbittorrent
+    cmds:
+      - {task: down, vars: {c: 'qbittorrent'}}
+  qbittorrent-pull:
+    desc: Pull qbittorrent images
+    cmds:
+      - {task: pull, vars: {c: 'qbittorrent'}}
+  qbittorrent-log:
+    desc: Show qbittorrent logs
+    cmds:
+      - {task: logs, vars: {c: 'qbittorrent'}}
+  qbittorrent-status:
+    desc: Show qbittorrent status
+    cmds:
+      - {task: status, vars: {c: 'qbittorrent'}}
+  qbittorrent-restart:
+    desc: Recreate qbittorrent
+    cmds:
+      - {task: restart, vars: {c: 'qbittorrent'}}
+  qbittorrent-update-and-restart:
+    desc: Pull and recreate qbittorrent
+    cmds:
+      - {task: update-and-restart, vars: {c: 'qbittorrent'}}
+  qbittorrent-debug:
+    desc: Shell into qbittorrent
+    cmds:
+      - {task: debug, vars: {c: 'qbittorrent'}}
   radarr-up:
     desc: Start radarr
     cmds:
@@ -135,7 +711,7 @@ tasks:
     cmds:
       - {task: down, vars: {c: 'radarr'}}
   radarr-pull:
-    desc: Pull radarr image
+    desc: Pull radarr images
     cmds:
       - {task: pull, vars: {c: 'radarr'}}
   radarr-log:
@@ -147,11 +723,11 @@ tasks:
     cmds:
       - {task: status, vars: {c: 'radarr'}}
   radarr-restart:
-    desc: Restart radarr
+    desc: Recreate radarr
     cmds:
       - {task: restart, vars: {c: 'radarr'}}
   radarr-update-and-restart:
-    desc: Pull and restart radarr
+    desc: Pull and recreate radarr
     cmds:
       - {task: update-and-restart, vars: {c: 'radarr'}}
   radarr-debug:
@@ -167,7 +743,7 @@ tasks:
     cmds:
       - {task: down, vars: {c: 'sonarr'}}
   sonarr-pull:
-    desc: Pull sonarr image
+    desc: Pull sonarr images
     cmds:
       - {task: pull, vars: {c: 'sonarr'}}
   sonarr-log:
@@ -179,337 +755,17 @@ tasks:
     cmds:
       - {task: status, vars: {c: 'sonarr'}}
   sonarr-restart:
-    desc: Restart sonarr
+    desc: Recreate sonarr
     cmds:
       - {task: restart, vars: {c: 'sonarr'}}
   sonarr-update-and-restart:
-    desc: Pull and restart sonarr
+    desc: Pull and recreate sonarr
     cmds:
       - {task: update-and-restart, vars: {c: 'sonarr'}}
   sonarr-debug:
     desc: Shell into sonarr
     cmds:
       - {task: debug, vars: {c: 'sonarr'}}
-  prowlarr-up:
-    desc: Start prowlarr
-    cmds:
-      - {task: up, vars: {c: 'prowlarr'}}
-  prowlarr-down:
-    desc: Stop prowlarr
-    cmds:
-      - {task: down, vars: {c: 'prowlarr'}}
-  prowlarr-pull:
-    desc: Pull prowlarr image
-    cmds:
-      - {task: pull, vars: {c: 'prowlarr'}}
-  prowlarr-log:
-    desc: Show prowlarr logs
-    cmds:
-      - {task: logs, vars: {c: 'prowlarr'}}
-  prowlarr-status:
-    desc: Show prowlarr status
-    cmds:
-      - {task: status, vars: {c: 'prowlarr'}}
-  prowlarr-restart:
-    desc: Restart prowlarr
-    cmds:
-      - {task: restart, vars: {c: 'prowlarr'}}
-  prowlarr-update-and-restart:
-    desc: Pull and restart prowlarr
-    cmds:
-      - {task: update-and-restart, vars: {c: 'prowlarr'}}
-  prowlarr-debug:
-    desc: Shell into prowlarr
-    cmds:
-      - {task: debug, vars: {c: 'prowlarr'}}
-  bazarr-up:
-    desc: Start bazarr
-    cmds:
-      - {task: up, vars: {c: 'bazarr'}}
-  bazarr-down:
-    desc: Stop bazarr
-    cmds:
-      - {task: down, vars: {c: 'bazarr'}}
-  bazarr-pull:
-    desc: Pull bazarr image
-    cmds:
-      - {task: pull, vars: {c: 'bazarr'}}
-  bazarr-log:
-    desc: Show bazarr logs
-    cmds:
-      - {task: logs, vars: {c: 'bazarr'}}
-  bazarr-status:
-    desc: Show bazarr status
-    cmds:
-      - {task: status, vars: {c: 'bazarr'}}
-  bazarr-restart:
-    desc: Restart bazarr
-    cmds:
-      - {task: restart, vars: {c: 'bazarr'}}
-  bazarr-update-and-restart:
-    desc: Pull and restart bazarr
-    cmds:
-      - {task: update-and-restart, vars: {c: 'bazarr'}}
-  bazarr-debug:
-    desc: Shell into bazarr
-    cmds:
-      - {task: debug, vars: {c: 'bazarr'}}
-  flaresolverr-up:
-    desc: Start flaresolverr
-    cmds:
-      - {task: up, vars: {c: 'flaresolverr'}}
-  flaresolverr-down:
-    desc: Stop flaresolverr
-    cmds:
-      - {task: down, vars: {c: 'flaresolverr'}}
-  flaresolverr-pull:
-    desc: Pull flaresolverr image
-    cmds:
-      - {task: pull, vars: {c: 'flaresolverr'}}
-  flaresolverr-log:
-    desc: Show flaresolverr logs
-    cmds:
-      - {task: logs, vars: {c: 'flaresolverr'}}
-  flaresolverr-status:
-    desc: Show flaresolverr status
-    cmds:
-      - {task: status, vars: {c: 'flaresolverr'}}
-  flaresolverr-restart:
-    desc: Restart flaresolverr
-    cmds:
-      - {task: restart, vars: {c: 'flaresolverr'}}
-  flaresolverr-update-and-restart:
-    desc: Pull and restart flaresolverr
-    cmds:
-      - {task: update-and-restart, vars: {c: 'flaresolverr'}}
-  flaresolverr-debug:
-    desc: Shell into flaresolverr
-    cmds:
-      - {task: debug, vars: {c: 'flaresolverr'}}
-  calibre-up:
-    desc: Start calibre
-    cmds:
-      - {task: up, vars: {c: 'calibre'}}
-  calibre-down:
-    desc: Stop calibre
-    cmds:
-      - {task: down, vars: {c: 'calibre'}}
-  calibre-pull:
-    desc: Pull calibre image
-    cmds:
-      - {task: pull, vars: {c: 'calibre'}}
-  calibre-log:
-    desc: Show calibre logs
-    cmds:
-      - {task: logs, vars: {c: 'calibre'}}
-  calibre-status:
-    desc: Show calibre status
-    cmds:
-      - {task: status, vars: {c: 'calibre'}}
-  calibre-restart:
-    desc: Restart calibre
-    cmds:
-      - {task: restart, vars: {c: 'calibre'}}
-  calibre-update-and-restart:
-    desc: Pull and restart calibre
-    cmds:
-      - {task: update-and-restart, vars: {c: 'calibre'}}
-  calibre-debug:
-    desc: Shell into calibre
-    cmds:
-      - {task: debug, vars: {c: 'calibre'}}
-  calibre-web-up:
-    desc: Start calibre-web
-    cmds:
-      - {task: up, vars: {c: 'calibre-web'}}
-  calibre-web-down:
-    desc: Stop calibre-web
-    cmds:
-      - {task: down, vars: {c: 'calibre-web'}}
-  calibre-web-pull:
-    desc: Pull calibre-web image
-    cmds:
-      - {task: pull, vars: {c: 'calibre-web'}}
-  calibre-web-log:
-    desc: Show calibre-web logs
-    cmds:
-      - {task: logs, vars: {c: 'calibre-web'}}
-  calibre-web-status:
-    desc: Show calibre-web status
-    cmds:
-      - {task: status, vars: {c: 'calibre-web'}}
-  calibre-web-restart:
-    desc: Restart calibre-web
-    cmds:
-      - {task: restart, vars: {c: 'calibre-web'}}
-  calibre-web-update-and-restart:
-    desc: Pull and restart calibre-web
-    cmds:
-      - {task: update-and-restart, vars: {c: 'calibre-web'}}
-  calibre-web-debug:
-    desc: Shell into calibre-web
-    cmds:
-      - {task: debug, vars: {c: 'calibre-web'}}
-  qbittorrent-up:
-    desc: Start qbittorrent
-    cmds:
-      - {task: up, vars: {c: 'qbittorrent'}}
-  qbittorrent-down:
-    desc: Stop qbittorrent
-    cmds:
-      - {task: down, vars: {c: 'qbittorrent'}}
-  qbittorrent-pull:
-    desc: Pull qbittorrent image
-    cmds:
-      - {task: pull, vars: {c: 'qbittorrent'}}
-  qbittorrent-log:
-    desc: Show qbittorrent logs
-    cmds:
-      - {task: logs, vars: {c: 'qbittorrent'}}
-  qbittorrent-status:
-    desc: Show qbittorrent status
-    cmds:
-      - {task: status, vars: {c: 'qbittorrent'}}
-  qbittorrent-restart:
-    desc: Restart qbittorrent
-    cmds:
-      - {task: restart, vars: {c: 'qbittorrent'}}
-  qbittorrent-update-and-restart:
-    desc: Pull and restart qbittorrent
-    cmds:
-      - {task: update-and-restart, vars: {c: 'qbittorrent'}}
-  qbittorrent-debug:
-    desc: Shell into qbittorrent
-    cmds:
-      - {task: debug, vars: {c: 'qbittorrent'}}
-  gluetun-up:
-    desc: Start gluetun
-    cmds:
-      - {task: up, vars: {c: 'gluetun'}}
-  gluetun-down:
-    desc: Stop gluetun
-    cmds:
-      - {task: down, vars: {c: 'gluetun'}}
-  gluetun-pull:
-    desc: Pull gluetun image
-    cmds:
-      - {task: pull, vars: {c: 'gluetun'}}
-  gluetun-log:
-    desc: Show gluetun logs
-    cmds:
-      - {task: logs, vars: {c: 'gluetun'}}
-  gluetun-status:
-    desc: Show gluetun status
-    cmds:
-      - {task: status, vars: {c: 'gluetun'}}
-  gluetun-restart:
-    desc: Restart gluetun
-    cmds:
-      - {task: restart, vars: {c: 'gluetun'}}
-  gluetun-update-and-restart:
-    desc: Pull and restart gluetun
-    cmds:
-      - {task: update-and-restart, vars: {c: 'gluetun'}}
-  gluetun-debug:
-    desc: Shell into gluetun
-    cmds:
-      - {task: debug, vars: {c: 'gluetun'}}
-  actual-up:
-    desc: Start actual
-    cmds:
-      - {task: up, vars: {c: 'actual'}}
-  actual-down:
-    desc: Stop actual
-    cmds:
-      - {task: down, vars: {c: 'actual'}}
-  actual-pull:
-    desc: Pull actual image
-    cmds:
-      - {task: pull, vars: {c: 'actual'}}
-  actual-log:
-    desc: Show actual logs
-    cmds:
-      - {task: logs, vars: {c: 'actual'}}
-  actual-status:
-    desc: Show actual status
-    cmds:
-      - {task: status, vars: {c: 'actual'}}
-  actual-restart:
-    desc: Restart actual
-    cmds:
-      - {task: restart, vars: {c: 'actual'}}
-  actual-update-and-restart:
-    desc: Pull and restart actual
-    cmds:
-      - {task: update-and-restart, vars: {c: 'actual'}}
-  actual-debug:
-    desc: Shell into actual
-    cmds:
-      - {task: debug, vars: {c: 'actual'}}
-  fireflyiii-up:
-    desc: Start fireflyiii
-    cmds:
-      - {task: up, vars: {c: 'fireflyiii'}}
-  fireflyiii-down:
-    desc: Stop fireflyiii
-    cmds:
-      - {task: down, vars: {c: 'fireflyiii'}}
-  fireflyiii-pull:
-    desc: Pull fireflyiii image
-    cmds:
-      - {task: pull, vars: {c: 'fireflyiii'}}
-  fireflyiii-log:
-    desc: Show fireflyiii logs
-    cmds:
-      - {task: logs, vars: {c: 'fireflyiii'}}
-  fireflyiii-status:
-    desc: Show fireflyiii status
-    cmds:
-      - {task: status, vars: {c: 'fireflyiii'}}
-  fireflyiii-restart:
-    desc: Restart fireflyiii
-    cmds:
-      - {task: restart, vars: {c: 'fireflyiii'}}
-  fireflyiii-update-and-restart:
-    desc: Pull and restart fireflyiii
-    cmds:
-      - {task: update-and-restart, vars: {c: 'fireflyiii'}}
-  fireflyiii-debug:
-    desc: Shell into fireflyiii
-    cmds:
-      - {task: debug, vars: {c: 'fireflyiii'}}
-  speedtest-tracker-up:
-    desc: Start speedtest-tracker
-    cmds:
-      - {task: up, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-down:
-    desc: Stop speedtest-tracker
-    cmds:
-      - {task: down, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-pull:
-    desc: Pull speedtest-tracker image
-    cmds:
-      - {task: pull, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-log:
-    desc: Show speedtest-tracker logs
-    cmds:
-      - {task: logs, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-status:
-    desc: Show speedtest-tracker status
-    cmds:
-      - {task: status, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-restart:
-    desc: Restart speedtest-tracker
-    cmds:
-      - {task: restart, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-update-and-restart:
-    desc: Pull and restart speedtest-tracker
-    cmds:
-      - {task: update-and-restart, vars: {c: 'speedtest-tracker'}}
-  speedtest-tracker-debug:
-    desc: Shell into speedtest-tracker
-    cmds:
-      - {task: debug, vars: {c: 'speedtest-tracker'}}
   speedtest-tracker-vpn-up:
     desc: Start speedtest-tracker-vpn
     cmds:
@@ -519,7 +775,7 @@ tasks:
     cmds:
       - {task: down, vars: {c: 'speedtest-tracker-vpn'}}
   speedtest-tracker-vpn-pull:
-    desc: Pull speedtest-tracker-vpn image
+    desc: Pull speedtest-tracker-vpn images
     cmds:
       - {task: pull, vars: {c: 'speedtest-tracker-vpn'}}
   speedtest-tracker-vpn-log:
@@ -531,81 +787,49 @@ tasks:
     cmds:
       - {task: status, vars: {c: 'speedtest-tracker-vpn'}}
   speedtest-tracker-vpn-restart:
-    desc: Restart speedtest-tracker-vpn
+    desc: Recreate speedtest-tracker-vpn
     cmds:
       - {task: restart, vars: {c: 'speedtest-tracker-vpn'}}
   speedtest-tracker-vpn-update-and-restart:
-    desc: Pull and restart speedtest-tracker-vpn
+    desc: Pull and recreate speedtest-tracker-vpn
     cmds:
       - {task: update-and-restart, vars: {c: 'speedtest-tracker-vpn'}}
   speedtest-tracker-vpn-debug:
     desc: Shell into speedtest-tracker-vpn
     cmds:
       - {task: debug, vars: {c: 'speedtest-tracker-vpn'}}
-  homeassistant-up:
-    desc: Start homeassistant
+  speedtest-tracker-up:
+    desc: Start speedtest-tracker
     cmds:
-      - {task: up, vars: {c: 'homeassistant'}}
-  homeassistant-down:
-    desc: Stop homeassistant
+      - {task: up, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-down:
+    desc: Stop speedtest-tracker
     cmds:
-      - {task: down, vars: {c: 'homeassistant'}}
-  homeassistant-pull:
-    desc: Pull homeassistant image
+      - {task: down, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-pull:
+    desc: Pull speedtest-tracker images
     cmds:
-      - {task: pull, vars: {c: 'homeassistant'}}
-  homeassistant-log:
-    desc: Show homeassistant logs
+      - {task: pull, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-log:
+    desc: Show speedtest-tracker logs
     cmds:
-      - {task: logs, vars: {c: 'homeassistant'}}
-  homeassistant-status:
-    desc: Show homeassistant status
+      - {task: logs, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-status:
+    desc: Show speedtest-tracker status
     cmds:
-      - {task: status, vars: {c: 'homeassistant'}}
-  homeassistant-restart:
-    desc: Restart homeassistant
+      - {task: status, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-restart:
+    desc: Recreate speedtest-tracker
     cmds:
-      - {task: restart, vars: {c: 'homeassistant'}}
-  homeassistant-update-and-restart:
-    desc: Pull and restart homeassistant
+      - {task: restart, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-update-and-restart:
+    desc: Pull and recreate speedtest-tracker
     cmds:
-      - {task: update-and-restart, vars: {c: 'homeassistant'}}
-  homeassistant-debug:
-    desc: Shell into homeassistant
+      - {task: update-and-restart, vars: {c: 'speedtest-tracker'}}
+  speedtest-tracker-debug:
+    desc: Shell into speedtest-tracker
     cmds:
-      - {task: debug, vars: {c: 'homeassistant'}}
-  mosquitto-up:
-    desc: Start mosquitto
-    cmds:
-      - {task: up, vars: {c: 'mosquitto'}}
-  mosquitto-down:
-    desc: Stop mosquitto
-    cmds:
-      - {task: down, vars: {c: 'mosquitto'}}
-  mosquitto-pull:
-    desc: Pull mosquitto image
-    cmds:
-      - {task: pull, vars: {c: 'mosquitto'}}
-  mosquitto-log:
-    desc: Show mosquitto logs
-    cmds:
-      - {task: logs, vars: {c: 'mosquitto'}}
-  mosquitto-status:
-    desc: Show mosquitto status
-    cmds:
-      - {task: status, vars: {c: 'mosquitto'}}
-  mosquitto-restart:
-    desc: Restart mosquitto
-    cmds:
-      - {task: restart, vars: {c: 'mosquitto'}}
-  mosquitto-update-and-restart:
-    desc: Pull and restart mosquitto
-    cmds:
-      - {task: update-and-restart, vars: {c: 'mosquitto'}}
-  mosquitto-debug:
-    desc: Shell into mosquitto
-    cmds:
-      - {task: debug, vars: {c: 'mosquitto'}}
+      - {task: debug, vars: {c: 'speedtest-tracker'}}
   zigbee2mqtt-up:
     desc: Start zigbee2mqtt
     cmds:
@@ -615,7 +839,7 @@ tasks:
     cmds:
       - {task: down, vars: {c: 'zigbee2mqtt'}}
   zigbee2mqtt-pull:
-    desc: Pull zigbee2mqtt image
+    desc: Pull zigbee2mqtt images
     cmds:
       - {task: pull, vars: {c: 'zigbee2mqtt'}}
   zigbee2mqtt-log:
@@ -627,241 +851,297 @@ tasks:
     cmds:
       - {task: status, vars: {c: 'zigbee2mqtt'}}
   zigbee2mqtt-restart:
-    desc: Restart zigbee2mqtt
+    desc: Recreate zigbee2mqtt
     cmds:
       - {task: restart, vars: {c: 'zigbee2mqtt'}}
   zigbee2mqtt-update-and-restart:
-    desc: Pull and restart zigbee2mqtt
+    desc: Pull and recreate zigbee2mqtt
     cmds:
       - {task: update-and-restart, vars: {c: 'zigbee2mqtt'}}
   zigbee2mqtt-debug:
     desc: Shell into zigbee2mqtt
     cmds:
       - {task: debug, vars: {c: 'zigbee2mqtt'}}
-  influxdb-up:
-    desc: Start influxdb
+  admin-up:
+    desc: Start the admin group
     cmds:
-      - {task: up, vars: {c: 'influxdb'}}
-  influxdb-down:
-    desc: Stop influxdb
+      - {task: up, vars: {g: 'admin'}}
+  admin-down:
+    desc: Stop the admin group
     cmds:
-      - {task: down, vars: {c: 'influxdb'}}
-  influxdb-pull:
-    desc: Pull influxdb image
+      - {task: down, vars: {g: 'admin'}}
+  admin-pull:
+    desc: Pull the admin group images
     cmds:
-      - {task: pull, vars: {c: 'influxdb'}}
-  influxdb-log:
-    desc: Show influxdb logs
+      - {task: pull, vars: {g: 'admin'}}
+  admin-log:
+    desc: Show the admin group logs
     cmds:
-      - {task: logs, vars: {c: 'influxdb'}}
-  influxdb-status:
-    desc: Show influxdb status
+      - {task: logs, vars: {g: 'admin'}}
+  admin-status:
+    desc: Show the admin group status
     cmds:
-      - {task: status, vars: {c: 'influxdb'}}
-  influxdb-restart:
-    desc: Restart influxdb
+      - {task: status, vars: {g: 'admin'}}
+  admin-restart:
+    desc: Recreate the admin group
     cmds:
-      - {task: restart, vars: {c: 'influxdb'}}
-  influxdb-update-and-restart:
-    desc: Pull and restart influxdb
+      - {task: restart, vars: {g: 'admin'}}
+  admin-update-and-restart:
+    desc: Pull and recreate the admin group
     cmds:
-      - {task: update-and-restart, vars: {c: 'influxdb'}}
-  influxdb-debug:
-    desc: Shell into influxdb
+      - {task: update-and-restart, vars: {g: 'admin'}}
+  autostart-up:
+    desc: Start the autostart group
     cmds:
-      - {task: debug, vars: {c: 'influxdb'}}
-  matter-up:
-    desc: Start matter
+      - {task: up, vars: {g: 'autostart'}}
+  autostart-down:
+    desc: Stop the autostart group
     cmds:
-      - {task: up, vars: {c: 'matter'}}
-  matter-down:
-    desc: Stop matter
+      - {task: down, vars: {g: 'autostart'}}
+  autostart-pull:
+    desc: Pull the autostart group images
     cmds:
-      - {task: down, vars: {c: 'matter'}}
-  matter-pull:
-    desc: Pull matter image
+      - {task: pull, vars: {g: 'autostart'}}
+  autostart-log:
+    desc: Show the autostart group logs
     cmds:
-      - {task: pull, vars: {c: 'matter'}}
-  matter-log:
-    desc: Show matter logs
+      - {task: logs, vars: {g: 'autostart'}}
+  autostart-status:
+    desc: Show the autostart group status
     cmds:
-      - {task: logs, vars: {c: 'matter'}}
-  matter-status:
-    desc: Show matter status
+      - {task: status, vars: {g: 'autostart'}}
+  autostart-restart:
+    desc: Recreate the autostart group
     cmds:
-      - {task: status, vars: {c: 'matter'}}
-  matter-restart:
-    desc: Restart matter
+      - {task: restart, vars: {g: 'autostart'}}
+  autostart-update-and-restart:
+    desc: Pull and recreate the autostart group
     cmds:
-      - {task: restart, vars: {c: 'matter'}}
-  matter-update-and-restart:
-    desc: Pull and restart matter
+      - {task: update-and-restart, vars: {g: 'autostart'}}
+  finance-up:
+    desc: Start the finance group
     cmds:
-      - {task: update-and-restart, vars: {c: 'matter'}}
-  matter-debug:
-    desc: Shell into matter
+      - {task: up, vars: {g: 'finance'}}
+  finance-down:
+    desc: Stop the finance group
     cmds:
-      - {task: debug, vars: {c: 'matter'}}
-  personal-website-up:
-    desc: Start personal-website
+      - {task: down, vars: {g: 'finance'}}
+  finance-pull:
+    desc: Pull the finance group images
     cmds:
-      - {task: up, vars: {c: 'personal-website'}}
-  personal-website-down:
-    desc: Stop personal-website
+      - {task: pull, vars: {g: 'finance'}}
+  finance-log:
+    desc: Show the finance group logs
     cmds:
-      - {task: down, vars: {c: 'personal-website'}}
-  personal-website-pull:
-    desc: Pull personal-website image
+      - {task: logs, vars: {g: 'finance'}}
+  finance-status:
+    desc: Show the finance group status
     cmds:
-      - {task: pull, vars: {c: 'personal-website'}}
-  personal-website-log:
-    desc: Show personal-website logs
+      - {task: status, vars: {g: 'finance'}}
+  finance-restart:
+    desc: Recreate the finance group
     cmds:
-      - {task: logs, vars: {c: 'personal-website'}}
-  personal-website-status:
-    desc: Show personal-website status
+      - {task: restart, vars: {g: 'finance'}}
+  finance-update-and-restart:
+    desc: Pull and recreate the finance group
     cmds:
-      - {task: status, vars: {c: 'personal-website'}}
-  personal-website-restart:
-    desc: Restart personal-website
+      - {task: update-and-restart, vars: {g: 'finance'}}
+  iot-up:
+    desc: Start the iot group
     cmds:
-      - {task: restart, vars: {c: 'personal-website'}}
-  personal-website-update-and-restart:
-    desc: Pull and restart personal-website
+      - {task: up, vars: {g: 'iot'}}
+  iot-down:
+    desc: Stop the iot group
     cmds:
-      - {task: update-and-restart, vars: {c: 'personal-website'}}
-  personal-website-debug:
-    desc: Shell into personal-website
+      - {task: down, vars: {g: 'iot'}}
+  iot-pull:
+    desc: Pull the iot group images
     cmds:
-      - {task: debug, vars: {c: 'personal-website'}}
-  bookstack-up:
-    desc: Start bookstack
+      - {task: pull, vars: {g: 'iot'}}
+  iot-log:
+    desc: Show the iot group logs
     cmds:
-      - {task: up, vars: {c: 'bookstack'}}
-  bookstack-down:
-    desc: Stop bookstack
+      - {task: logs, vars: {g: 'iot'}}
+  iot-status:
+    desc: Show the iot group status
     cmds:
-      - {task: down, vars: {c: 'bookstack'}}
-  bookstack-pull:
-    desc: Pull bookstack image
+      - {task: status, vars: {g: 'iot'}}
+  iot-restart:
+    desc: Recreate the iot group
     cmds:
-      - {task: pull, vars: {c: 'bookstack'}}
-  bookstack-log:
-    desc: Show bookstack logs
+      - {task: restart, vars: {g: 'iot'}}
+  iot-update-and-restart:
+    desc: Pull and recreate the iot group
     cmds:
-      - {task: logs, vars: {c: 'bookstack'}}
-  bookstack-status:
-    desc: Show bookstack status
+      - {task: update-and-restart, vars: {g: 'iot'}}
+  media-up:
+    desc: Start the media group
     cmds:
-      - {task: status, vars: {c: 'bookstack'}}
-  bookstack-restart:
-    desc: Restart bookstack
+      - {task: up, vars: {g: 'media'}}
+  media-down:
+    desc: Stop the media group
     cmds:
-      - {task: restart, vars: {c: 'bookstack'}}
-  bookstack-update-and-restart:
-    desc: Pull and restart bookstack
+      - {task: down, vars: {g: 'media'}}
+  media-pull:
+    desc: Pull the media group images
     cmds:
-      - {task: update-and-restart, vars: {c: 'bookstack'}}
-  bookstack-debug:
-    desc: Shell into bookstack
+      - {task: pull, vars: {g: 'media'}}
+  media-log:
+    desc: Show the media group logs
     cmds:
-      - {task: debug, vars: {c: 'bookstack'}}
-  nextcloud-up:
-    desc: Start nextcloud
+      - {task: logs, vars: {g: 'media'}}
+  media-status:
+    desc: Show the media group status
     cmds:
-      - {task: up, vars: {c: 'nextcloud'}}
-  nextcloud-down:
-    desc: Stop nextcloud
+      - {task: status, vars: {g: 'media'}}
+  media-restart:
+    desc: Recreate the media group
     cmds:
-      - {task: down, vars: {c: 'nextcloud'}}
-  nextcloud-pull:
-    desc: Pull nextcloud image
+      - {task: restart, vars: {g: 'media'}}
+  media-update-and-restart:
+    desc: Pull and recreate the media group
     cmds:
-      - {task: pull, vars: {c: 'nextcloud'}}
-  nextcloud-log:
-    desc: Show nextcloud logs
+      - {task: update-and-restart, vars: {g: 'media'}}
+  other-up:
+    desc: Start the other group
     cmds:
-      - {task: logs, vars: {c: 'nextcloud'}}
-  nextcloud-status:
-    desc: Show nextcloud status
+      - {task: up, vars: {g: 'other'}}
+  other-down:
+    desc: Stop the other group
     cmds:
-      - {task: status, vars: {c: 'nextcloud'}}
-  nextcloud-restart:
-    desc: Restart nextcloud
+      - {task: down, vars: {g: 'other'}}
+  other-pull:
+    desc: Pull the other group images
     cmds:
-      - {task: restart, vars: {c: 'nextcloud'}}
-  nextcloud-update-and-restart:
-    desc: Pull and restart nextcloud
+      - {task: pull, vars: {g: 'other'}}
+  other-log:
+    desc: Show the other group logs
     cmds:
-      - {task: update-and-restart, vars: {c: 'nextcloud'}}
-  nextcloud-debug:
-    desc: Shell into nextcloud
+      - {task: logs, vars: {g: 'other'}}
+  other-status:
+    desc: Show the other group status
     cmds:
-      - {task: debug, vars: {c: 'nextcloud'}}
-  minecraft-up:
-    desc: Start minecraft
+      - {task: status, vars: {g: 'other'}}
+  other-restart:
+    desc: Recreate the other group
     cmds:
-      - {task: up, vars: {c: 'minecraft'}}
-  minecraft-down:
-    desc: Stop minecraft
+      - {task: restart, vars: {g: 'other'}}
+  other-update-and-restart:
+    desc: Pull and recreate the other group
     cmds:
-      - {task: down, vars: {c: 'minecraft'}}
-  minecraft-pull:
-    desc: Pull minecraft image
+      - {task: update-and-restart, vars: {g: 'other'}}
+  services-under-vpn-up:
+    desc: Start the services-under-vpn group
     cmds:
-      - {task: pull, vars: {c: 'minecraft'}}
-  minecraft-log:
-    desc: Show minecraft logs
+      - {task: up, vars: {g: 'services-under-vpn'}}
+  services-under-vpn-down:
+    desc: Stop the services-under-vpn group
     cmds:
-      - {task: logs, vars: {c: 'minecraft'}}
-  minecraft-status:
-    desc: Show minecraft status
+      - {task: down, vars: {g: 'services-under-vpn'}}
+  services-under-vpn-pull:
+    desc: Pull the services-under-vpn group images
     cmds:
-      - {task: status, vars: {c: 'minecraft'}}
-  minecraft-restart:
-    desc: Restart minecraft
+      - {task: pull, vars: {g: 'services-under-vpn'}}
+  services-under-vpn-log:
+    desc: Show the services-under-vpn group logs
     cmds:
-      - {task: restart, vars: {c: 'minecraft'}}
-  minecraft-update-and-restart:
-    desc: Pull and restart minecraft
+      - {task: logs, vars: {g: 'services-under-vpn'}}
+  services-under-vpn-status:
+    desc: Show the services-under-vpn group status
     cmds:
-      - {task: update-and-restart, vars: {c: 'minecraft'}}
-  minecraft-debug:
-    desc: Shell into minecraft
+      - {task: status, vars: {g: 'services-under-vpn'}}
+  services-under-vpn-restart:
+    desc: Recreate the services-under-vpn group
     cmds:
-      - {task: debug, vars: {c: 'minecraft'}}
-  grafana-up:
-    desc: Start grafana
+      - {task: restart, vars: {g: 'services-under-vpn'}}
+  services-under-vpn-update-and-restart:
+    desc: Pull and recreate the services-under-vpn group
     cmds:
-      - {task: up, vars: {c: 'grafana'}}
-  grafana-down:
-    desc: Stop grafana
+      - {task: update-and-restart, vars: {g: 'services-under-vpn'}}
+  torrent-up:
+    desc: Start the torrent group
     cmds:
-      - {task: down, vars: {c: 'grafana'}}
-  grafana-pull:
-    desc: Pull grafana image
+      - {task: up, vars: {g: 'torrent'}}
+  torrent-down:
+    desc: Stop the torrent group
     cmds:
-      - {task: pull, vars: {c: 'grafana'}}
-  grafana-log:
-    desc: Show grafana logs
+      - {task: down, vars: {g: 'torrent'}}
+  torrent-pull:
+    desc: Pull the torrent group images
     cmds:
-      - {task: logs, vars: {c: 'grafana'}}
-  grafana-status:
-    desc: Show grafana status
+      - {task: pull, vars: {g: 'torrent'}}
+  torrent-log:
+    desc: Show the torrent group logs
     cmds:
-      - {task: status, vars: {c: 'grafana'}}
-  grafana-restart:
-    desc: Restart grafana
+      - {task: logs, vars: {g: 'torrent'}}
+  torrent-status:
+    desc: Show the torrent group status
     cmds:
-      - {task: restart, vars: {c: 'grafana'}}
-  grafana-update-and-restart:
-    desc: Pull and restart grafana
+      - {task: status, vars: {g: 'torrent'}}
+  torrent-restart:
+    desc: Recreate the torrent group
     cmds:
-      - {task: update-and-restart, vars: {c: 'grafana'}}
-  grafana-debug:
-    desc: Shell into grafana
+      - {task: restart, vars: {g: 'torrent'}}
+  torrent-update-and-restart:
+    desc: Pull and recreate the torrent group
     cmds:
-      - {task: debug, vars: {c: 'grafana'}}
+      - {task: update-and-restart, vars: {g: 'torrent'}}
+  util-up:
+    desc: Start the util group
+    cmds:
+      - {task: up, vars: {g: 'util'}}
+  util-down:
+    desc: Stop the util group
+    cmds:
+      - {task: down, vars: {g: 'util'}}
+  util-pull:
+    desc: Pull the util group images
+    cmds:
+      - {task: pull, vars: {g: 'util'}}
+  util-log:
+    desc: Show the util group logs
+    cmds:
+      - {task: logs, vars: {g: 'util'}}
+  util-status:
+    desc: Show the util group status
+    cmds:
+      - {task: status, vars: {g: 'util'}}
+  util-restart:
+    desc: Recreate the util group
+    cmds:
+      - {task: restart, vars: {g: 'util'}}
+  util-update-and-restart:
+    desc: Pull and recreate the util group
+    cmds:
+      - {task: update-and-restart, vars: {g: 'util'}}
+  vpn-up:
+    desc: Start the vpn group
+    cmds:
+      - {task: up, vars: {g: 'vpn'}}
+  vpn-down:
+    desc: Stop the vpn group
+    cmds:
+      - {task: down, vars: {g: 'vpn'}}
+  vpn-pull:
+    desc: Pull the vpn group images
+    cmds:
+      - {task: pull, vars: {g: 'vpn'}}
+  vpn-log:
+    desc: Show the vpn group logs
+    cmds:
+      - {task: logs, vars: {g: 'vpn'}}
+  vpn-status:
+    desc: Show the vpn group status
+    cmds:
+      - {task: status, vars: {g: 'vpn'}}
+  vpn-restart:
+    desc: Recreate the vpn group
+    cmds:
+      - {task: restart, vars: {g: 'vpn'}}
+  vpn-update-and-restart:
+    desc: Pull and recreate the vpn group
+    cmds:
+      - {task: update-and-restart, vars: {g: 'vpn'}}
   actual-volume-config-create:
     desc: Create volume actual-volume-config
     cmds:

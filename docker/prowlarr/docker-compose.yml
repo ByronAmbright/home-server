@@ -1,5 +1,6 @@
 services:
   prowlarr:
+    profiles: [media, services-under-vpn, autostart]
     container_name: prowlarr
     image: linuxserver/prowlarr:latest
     restart: unless-stopped
@@ -10,7 +11,11 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
       - prowlarr-volume-config:/config
-    network_mode: "container:gluetun"
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # restart with gluetun so the shared network is never stale
 
 volumes:
   prowlarr-volume-config:

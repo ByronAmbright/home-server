@@ -1,5 +1,6 @@
 services:
   grafana:
+    profiles: [other, autostart]
     container_name: grafana
     image: grafana/grafana:latest
     restart: unless-stopped

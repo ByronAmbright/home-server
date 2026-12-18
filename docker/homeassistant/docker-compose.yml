@@ -1,5 +1,6 @@
 services:
   homeassistant:
+    profiles: [iot, autostart]
     image:  ghcr.io/home-assistant/home-assistant:stable
     container_name: homeassistant
     restart: unless-stopped

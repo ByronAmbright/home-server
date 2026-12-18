@@ -1,0 +1,9 @@
+[Unit]
+Description=Check every 2 minutes that the services behind gluetun still have its network
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=2min
+
+[Install]
+WantedBy=timers.target

@@ -1,6 +1,7 @@
 services:
   # Defines the Nextcloud service
   nextcloud:
+    profiles: [other, autostart]
     image: linuxserver/nextcloud:latest
     container_name: nextcloud
     restart: unless-stopped
@@ -22,8 +23,9 @@ services:
 
   # Defines the database service for Nextcloud
   nextcloud-mariadb:
+    profiles: [other, autostart]
     container_name: nextcloud-mariadb
-    image: mariadb:latest
+    image: mariadb:13.0 # Pinned to the running major.minor: MariaDB cannot be downgraded, and :latest would jump majors
     networks:
       - nextcloud-network-internal
     restart: on-failure

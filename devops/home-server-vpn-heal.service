@@ -1,0 +1,10 @@
+[Unit]
+Description=Recreate services whose gluetun network went stale
+Requires=docker.service
+After=docker.service home-server-docker.service
+ConditionPathExists=/root/repos/home-server/devops/heal-services-under-vpn.sh
+
+[Service]
+Type=oneshot
+ExecStart=/root/repos/home-server/devops/heal-services-under-vpn.sh
+User=root

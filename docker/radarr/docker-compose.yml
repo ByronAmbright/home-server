@@ -1,5 +1,6 @@
 services:
   radarr:
+    profiles: [media, services-under-vpn, autostart]
     image: ghcr.io/hotio/radarr:latest
     container_name: radarr
     restart: unless-stopped
@@ -16,7 +17,11 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - UMASK=${UMASK}
-    network_mode: "container:gluetun"
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # restart with gluetun so the shared network is never stale
 
 volumes:
   radarr-volume-config:

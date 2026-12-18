@@ -1,9 +1,14 @@
 services:
   speedtest-tracker-vpn:
+    profiles: [util, services-under-vpn, autostart]
     image: lscr.io/linuxserver/speedtest-tracker:latest
     container_name: speedtest-tracker-vpn
     restart: unless-stopped
-    network_mode: "container:gluetun"
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # restart with gluetun so the shared network is never stale
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
       - speedtest-tracker-vpn-volume-config:/config
