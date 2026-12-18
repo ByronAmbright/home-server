@@ -17,7 +17,7 @@ get_var() {
   ' "$source_file"
 }
 
-services="$(get_var ADMIN_SERVICES) $(get_var MEDIA_SERVICES) $(get_var TORRENT_SERVICES) $(get_var VPN_SERVICES) $(get_var FINANCE_SERVICES) $(get_var UTIL_SERVICES) $(get_var OTHER_SERVICES)"
+services="$(get_var ADMIN_SERVICES) $(get_var MEDIA_SERVICES) $(get_var TORRENT_SERVICES) $(get_var VPN_SERVICES) $(get_var FINANCE_SERVICES) $(get_var UTIL_SERVICES) $(get_var IOT_SERVICES) $(get_var OTHER_SERVICES)"
 networks="$(get_var NETWORKS)"
 volumes="$("$root/devops/list-volumes.sh")"
 

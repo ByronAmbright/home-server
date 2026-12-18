@@ -1,0 +1,37 @@
+services:
+  influxdb:
+    container_name: influxdb
+    image: influxdb:2
+    restart: unless-stopped
+    networks:
+      - docker-net
+    ports:
+      - ${PORT_INFLUX_DB}:8086
+    env_file:
+      - influxdb.env
+    volumes:
+      - influxdb-volume-db:/var/lib/influxdb2
+      - influxdb-volume-db-backups:/var/lib/influxdb2/backup
+
+  telegraf:
+    image: telegraf:latest
+    container_name: telegraf
+    restart: unless-stopped
+    user: telegraf:${DOCKER_GID}
+    volumes:
+      - telegraf-volume-config:/etc/telegraf:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - docker-net
+
+volumes:
+   influxdb-volume-db:
+    external: true
+   influxdb-volume-db-backups:
+    external: true
+   telegraf-volume-config:
+    external: true
+
+networks:
+  docker-net:
+    external: true

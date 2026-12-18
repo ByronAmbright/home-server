@@ -542,6 +542,198 @@ tasks:
     desc: Shell into speedtest-tracker-vpn
     cmds:
       - {task: debug, vars: {c: 'speedtest-tracker-vpn'}}
+  homeassistant-up:
+    desc: Start homeassistant
+    cmds:
+      - {task: up, vars: {c: 'homeassistant'}}
+  homeassistant-down:
+    desc: Stop homeassistant
+    cmds:
+      - {task: down, vars: {c: 'homeassistant'}}
+  homeassistant-pull:
+    desc: Pull homeassistant image
+    cmds:
+      - {task: pull, vars: {c: 'homeassistant'}}
+  homeassistant-log:
+    desc: Show homeassistant logs
+    cmds:
+      - {task: logs, vars: {c: 'homeassistant'}}
+  homeassistant-status:
+    desc: Show homeassistant status
+    cmds:
+      - {task: status, vars: {c: 'homeassistant'}}
+  homeassistant-restart:
+    desc: Restart homeassistant
+    cmds:
+      - {task: restart, vars: {c: 'homeassistant'}}
+  homeassistant-update-and-restart:
+    desc: Pull and restart homeassistant
+    cmds:
+      - {task: update-and-restart, vars: {c: 'homeassistant'}}
+  homeassistant-debug:
+    desc: Shell into homeassistant
+    cmds:
+      - {task: debug, vars: {c: 'homeassistant'}}
+  mosquitto-up:
+    desc: Start mosquitto
+    cmds:
+      - {task: up, vars: {c: 'mosquitto'}}
+  mosquitto-down:
+    desc: Stop mosquitto
+    cmds:
+      - {task: down, vars: {c: 'mosquitto'}}
+  mosquitto-pull:
+    desc: Pull mosquitto image
+    cmds:
+      - {task: pull, vars: {c: 'mosquitto'}}
+  mosquitto-log:
+    desc: Show mosquitto logs
+    cmds:
+      - {task: logs, vars: {c: 'mosquitto'}}
+  mosquitto-status:
+    desc: Show mosquitto status
+    cmds:
+      - {task: status, vars: {c: 'mosquitto'}}
+  mosquitto-restart:
+    desc: Restart mosquitto
+    cmds:
+      - {task: restart, vars: {c: 'mosquitto'}}
+  mosquitto-update-and-restart:
+    desc: Pull and restart mosquitto
+    cmds:
+      - {task: update-and-restart, vars: {c: 'mosquitto'}}
+  mosquitto-debug:
+    desc: Shell into mosquitto
+    cmds:
+      - {task: debug, vars: {c: 'mosquitto'}}
+  zigbee2mqtt-up:
+    desc: Start zigbee2mqtt
+    cmds:
+      - {task: up, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-down:
+    desc: Stop zigbee2mqtt
+    cmds:
+      - {task: down, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-pull:
+    desc: Pull zigbee2mqtt image
+    cmds:
+      - {task: pull, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-log:
+    desc: Show zigbee2mqtt logs
+    cmds:
+      - {task: logs, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-status:
+    desc: Show zigbee2mqtt status
+    cmds:
+      - {task: status, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-restart:
+    desc: Restart zigbee2mqtt
+    cmds:
+      - {task: restart, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-update-and-restart:
+    desc: Pull and restart zigbee2mqtt
+    cmds:
+      - {task: update-and-restart, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqtt-debug:
+    desc: Shell into zigbee2mqtt
+    cmds:
+      - {task: debug, vars: {c: 'zigbee2mqtt'}}
+  zigbee2mqttassistant-up:
+    desc: Start zigbee2mqttassistant
+    cmds:
+      - {task: up, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-down:
+    desc: Stop zigbee2mqttassistant
+    cmds:
+      - {task: down, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-pull:
+    desc: Pull zigbee2mqttassistant image
+    cmds:
+      - {task: pull, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-log:
+    desc: Show zigbee2mqttassistant logs
+    cmds:
+      - {task: logs, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-status:
+    desc: Show zigbee2mqttassistant status
+    cmds:
+      - {task: status, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-restart:
+    desc: Restart zigbee2mqttassistant
+    cmds:
+      - {task: restart, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-update-and-restart:
+    desc: Pull and restart zigbee2mqttassistant
+    cmds:
+      - {task: update-and-restart, vars: {c: 'zigbee2mqttassistant'}}
+  zigbee2mqttassistant-debug:
+    desc: Shell into zigbee2mqttassistant
+    cmds:
+      - {task: debug, vars: {c: 'zigbee2mqttassistant'}}
+  influxdb-up:
+    desc: Start influxdb
+    cmds:
+      - {task: up, vars: {c: 'influxdb'}}
+  influxdb-down:
+    desc: Stop influxdb
+    cmds:
+      - {task: down, vars: {c: 'influxdb'}}
+  influxdb-pull:
+    desc: Pull influxdb image
+    cmds:
+      - {task: pull, vars: {c: 'influxdb'}}
+  influxdb-log:
+    desc: Show influxdb logs
+    cmds:
+      - {task: logs, vars: {c: 'influxdb'}}
+  influxdb-status:
+    desc: Show influxdb status
+    cmds:
+      - {task: status, vars: {c: 'influxdb'}}
+  influxdb-restart:
+    desc: Restart influxdb
+    cmds:
+      - {task: restart, vars: {c: 'influxdb'}}
+  influxdb-update-and-restart:
+    desc: Pull and restart influxdb
+    cmds:
+      - {task: update-and-restart, vars: {c: 'influxdb'}}
+  influxdb-debug:
+    desc: Shell into influxdb
+    cmds:
+      - {task: debug, vars: {c: 'influxdb'}}
+  matter-up:
+    desc: Start matter
+    cmds:
+      - {task: up, vars: {c: 'matter'}}
+  matter-down:
+    desc: Stop matter
+    cmds:
+      - {task: down, vars: {c: 'matter'}}
+  matter-pull:
+    desc: Pull matter image
+    cmds:
+      - {task: pull, vars: {c: 'matter'}}
+  matter-log:
+    desc: Show matter logs
+    cmds:
+      - {task: logs, vars: {c: 'matter'}}
+  matter-status:
+    desc: Show matter status
+    cmds:
+      - {task: status, vars: {c: 'matter'}}
+  matter-restart:
+    desc: Restart matter
+    cmds:
+      - {task: restart, vars: {c: 'matter'}}
+  matter-update-and-restart:
+    desc: Pull and restart matter
+    cmds:
+      - {task: update-and-restart, vars: {c: 'matter'}}
+  matter-debug:
+    desc: Shell into matter
+    cmds:
+      - {task: debug, vars: {c: 'matter'}}
   personal-website-up:
     desc: Start personal-website
     cmds:
@@ -670,38 +862,38 @@ tasks:
     desc: Shell into minecraft
     cmds:
       - {task: debug, vars: {c: 'minecraft'}}
-  homeassistant-up:
-    desc: Start homeassistant
+  grafana-up:
+    desc: Start grafana
     cmds:
-      - {task: up, vars: {c: 'homeassistant'}}
-  homeassistant-down:
-    desc: Stop homeassistant
+      - {task: up, vars: {c: 'grafana'}}
+  grafana-down:
+    desc: Stop grafana
     cmds:
-      - {task: down, vars: {c: 'homeassistant'}}
-  homeassistant-pull:
-    desc: Pull homeassistant image
+      - {task: down, vars: {c: 'grafana'}}
+  grafana-pull:
+    desc: Pull grafana image
     cmds:
-      - {task: pull, vars: {c: 'homeassistant'}}
-  homeassistant-log:
-    desc: Show homeassistant logs
+      - {task: pull, vars: {c: 'grafana'}}
+  grafana-log:
+    desc: Show grafana logs
     cmds:
-      - {task: logs, vars: {c: 'homeassistant'}}
-  homeassistant-status:
-    desc: Show homeassistant status
+      - {task: logs, vars: {c: 'grafana'}}
+  grafana-status:
+    desc: Show grafana status
     cmds:
-      - {task: status, vars: {c: 'homeassistant'}}
-  homeassistant-restart:
-    desc: Restart homeassistant
+      - {task: status, vars: {c: 'grafana'}}
+  grafana-restart:
+    desc: Restart grafana
     cmds:
-      - {task: restart, vars: {c: 'homeassistant'}}
-  homeassistant-update-and-restart:
-    desc: Pull and restart homeassistant
+      - {task: restart, vars: {c: 'grafana'}}
+  grafana-update-and-restart:
+    desc: Pull and restart grafana
     cmds:
-      - {task: update-and-restart, vars: {c: 'homeassistant'}}
-  homeassistant-debug:
-    desc: Shell into homeassistant
+      - {task: update-and-restart, vars: {c: 'grafana'}}
+  grafana-debug:
+    desc: Shell into grafana
     cmds:
-      - {task: debug, vars: {c: 'homeassistant'}}
+      - {task: debug, vars: {c: 'grafana'}}
   actual-volume-config-create:
     desc: Create volume actual-volume-config
     cmds:
@@ -882,6 +1074,46 @@ tasks:
     desc: Backup and tar volume gluetun-volume-config
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'gluetun-volume-config'}}
+  grafana-volume-data-create:
+    desc: Create volume grafana-volume-data
+    cmds:
+      - {task: volume-create, vars: {v: 'grafana-volume-data'}}
+  grafana-volume-data-remove:
+    desc: Remove volume grafana-volume-data
+    cmds:
+      - {task: volume-remove, vars: {v: 'grafana-volume-data'}}
+  grafana-volume-data-inspect:
+    desc: Inspect volume grafana-volume-data
+    cmds:
+      - {task: volume-inspect, vars: {v: 'grafana-volume-data'}}
+  grafana-volume-data-backup:
+    desc: Backup volume grafana-volume-data
+    cmds:
+      - {task: volume-backup, vars: {v: 'grafana-volume-data'}}
+  grafana-volume-data-backup-and-tar:
+    desc: Backup and tar volume grafana-volume-data
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'grafana-volume-data'}}
+  grafana-volume-logs-create:
+    desc: Create volume grafana-volume-logs
+    cmds:
+      - {task: volume-create, vars: {v: 'grafana-volume-logs'}}
+  grafana-volume-logs-remove:
+    desc: Remove volume grafana-volume-logs
+    cmds:
+      - {task: volume-remove, vars: {v: 'grafana-volume-logs'}}
+  grafana-volume-logs-inspect:
+    desc: Inspect volume grafana-volume-logs
+    cmds:
+      - {task: volume-inspect, vars: {v: 'grafana-volume-logs'}}
+  grafana-volume-logs-backup:
+    desc: Backup volume grafana-volume-logs
+    cmds:
+      - {task: volume-backup, vars: {v: 'grafana-volume-logs'}}
+  grafana-volume-logs-backup-and-tar:
+    desc: Backup and tar volume grafana-volume-logs
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'grafana-volume-logs'}}
   homeassistant-volume-config-create:
     desc: Create volume homeassistant-volume-config
     cmds:
@@ -902,6 +1134,46 @@ tasks:
     desc: Backup and tar volume homeassistant-volume-config
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'homeassistant-volume-config'}}
+  influxdb-volume-db-create:
+    desc: Create volume influxdb-volume-db
+    cmds:
+      - {task: volume-create, vars: {v: 'influxdb-volume-db'}}
+  influxdb-volume-db-remove:
+    desc: Remove volume influxdb-volume-db
+    cmds:
+      - {task: volume-remove, vars: {v: 'influxdb-volume-db'}}
+  influxdb-volume-db-inspect:
+    desc: Inspect volume influxdb-volume-db
+    cmds:
+      - {task: volume-inspect, vars: {v: 'influxdb-volume-db'}}
+  influxdb-volume-db-backup:
+    desc: Backup volume influxdb-volume-db
+    cmds:
+      - {task: volume-backup, vars: {v: 'influxdb-volume-db'}}
+  influxdb-volume-db-backup-and-tar:
+    desc: Backup and tar volume influxdb-volume-db
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'influxdb-volume-db'}}
+  influxdb-volume-db-backups-create:
+    desc: Create volume influxdb-volume-db-backups
+    cmds:
+      - {task: volume-create, vars: {v: 'influxdb-volume-db-backups'}}
+  influxdb-volume-db-backups-remove:
+    desc: Remove volume influxdb-volume-db-backups
+    cmds:
+      - {task: volume-remove, vars: {v: 'influxdb-volume-db-backups'}}
+  influxdb-volume-db-backups-inspect:
+    desc: Inspect volume influxdb-volume-db-backups
+    cmds:
+      - {task: volume-inspect, vars: {v: 'influxdb-volume-db-backups'}}
+  influxdb-volume-db-backups-backup:
+    desc: Backup volume influxdb-volume-db-backups
+    cmds:
+      - {task: volume-backup, vars: {v: 'influxdb-volume-db-backups'}}
+  influxdb-volume-db-backups-backup-and-tar:
+    desc: Backup and tar volume influxdb-volume-db-backups
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'influxdb-volume-db-backups'}}
   jellyfin-volume-cache-create:
     desc: Create volume jellyfin-volume-cache
     cmds:
@@ -962,6 +1234,26 @@ tasks:
     desc: Backup and tar volume jellyseerr-volume-config
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'jellyseerr-volume-config'}}
+  matter-volume-data-create:
+    desc: Create volume matter-volume-data
+    cmds:
+      - {task: volume-create, vars: {v: 'matter-volume-data'}}
+  matter-volume-data-remove:
+    desc: Remove volume matter-volume-data
+    cmds:
+      - {task: volume-remove, vars: {v: 'matter-volume-data'}}
+  matter-volume-data-inspect:
+    desc: Inspect volume matter-volume-data
+    cmds:
+      - {task: volume-inspect, vars: {v: 'matter-volume-data'}}
+  matter-volume-data-backup:
+    desc: Backup volume matter-volume-data
+    cmds:
+      - {task: volume-backup, vars: {v: 'matter-volume-data'}}
+  matter-volume-data-backup-and-tar:
+    desc: Backup and tar volume matter-volume-data
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'matter-volume-data'}}
   minecraft-vanilla-volume-data-create:
     desc: Create volume minecraft-vanilla-volume-data
     cmds:
@@ -982,6 +1274,66 @@ tasks:
     desc: Backup and tar volume minecraft-vanilla-volume-data
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'minecraft-vanilla-volume-data'}}
+  mosquitto-volume-config-create:
+    desc: Create volume mosquitto-volume-config
+    cmds:
+      - {task: volume-create, vars: {v: 'mosquitto-volume-config'}}
+  mosquitto-volume-config-remove:
+    desc: Remove volume mosquitto-volume-config
+    cmds:
+      - {task: volume-remove, vars: {v: 'mosquitto-volume-config'}}
+  mosquitto-volume-config-inspect:
+    desc: Inspect volume mosquitto-volume-config
+    cmds:
+      - {task: volume-inspect, vars: {v: 'mosquitto-volume-config'}}
+  mosquitto-volume-config-backup:
+    desc: Backup volume mosquitto-volume-config
+    cmds:
+      - {task: volume-backup, vars: {v: 'mosquitto-volume-config'}}
+  mosquitto-volume-config-backup-and-tar:
+    desc: Backup and tar volume mosquitto-volume-config
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'mosquitto-volume-config'}}
+  mosquitto-volume-data-create:
+    desc: Create volume mosquitto-volume-data
+    cmds:
+      - {task: volume-create, vars: {v: 'mosquitto-volume-data'}}
+  mosquitto-volume-data-remove:
+    desc: Remove volume mosquitto-volume-data
+    cmds:
+      - {task: volume-remove, vars: {v: 'mosquitto-volume-data'}}
+  mosquitto-volume-data-inspect:
+    desc: Inspect volume mosquitto-volume-data
+    cmds:
+      - {task: volume-inspect, vars: {v: 'mosquitto-volume-data'}}
+  mosquitto-volume-data-backup:
+    desc: Backup volume mosquitto-volume-data
+    cmds:
+      - {task: volume-backup, vars: {v: 'mosquitto-volume-data'}}
+  mosquitto-volume-data-backup-and-tar:
+    desc: Backup and tar volume mosquitto-volume-data
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'mosquitto-volume-data'}}
+  mosquitto-volume-log-create:
+    desc: Create volume mosquitto-volume-log
+    cmds:
+      - {task: volume-create, vars: {v: 'mosquitto-volume-log'}}
+  mosquitto-volume-log-remove:
+    desc: Remove volume mosquitto-volume-log
+    cmds:
+      - {task: volume-remove, vars: {v: 'mosquitto-volume-log'}}
+  mosquitto-volume-log-inspect:
+    desc: Inspect volume mosquitto-volume-log
+    cmds:
+      - {task: volume-inspect, vars: {v: 'mosquitto-volume-log'}}
+  mosquitto-volume-log-backup:
+    desc: Backup volume mosquitto-volume-log
+    cmds:
+      - {task: volume-backup, vars: {v: 'mosquitto-volume-log'}}
+  mosquitto-volume-log-backup-and-tar:
+    desc: Backup and tar volume mosquitto-volume-log
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'mosquitto-volume-log'}}
   nextcloud-mariadb-volume-data-create:
     desc: Create volume nextcloud-mariadb-volume-data
     cmds:
@@ -1262,6 +1614,46 @@ tasks:
     desc: Backup and tar volume speedtest-tracker-vpn-volume-keys
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'speedtest-tracker-vpn-volume-keys'}}
+  telegraf-volume-config-create:
+    desc: Create volume telegraf-volume-config
+    cmds:
+      - {task: volume-create, vars: {v: 'telegraf-volume-config'}}
+  telegraf-volume-config-remove:
+    desc: Remove volume telegraf-volume-config
+    cmds:
+      - {task: volume-remove, vars: {v: 'telegraf-volume-config'}}
+  telegraf-volume-config-inspect:
+    desc: Inspect volume telegraf-volume-config
+    cmds:
+      - {task: volume-inspect, vars: {v: 'telegraf-volume-config'}}
+  telegraf-volume-config-backup:
+    desc: Backup volume telegraf-volume-config
+    cmds:
+      - {task: volume-backup, vars: {v: 'telegraf-volume-config'}}
+  telegraf-volume-config-backup-and-tar:
+    desc: Backup and tar volume telegraf-volume-config
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'telegraf-volume-config'}}
+  zigbee2mqtt-volume-data-create:
+    desc: Create volume zigbee2mqtt-volume-data
+    cmds:
+      - {task: volume-create, vars: {v: 'zigbee2mqtt-volume-data'}}
+  zigbee2mqtt-volume-data-remove:
+    desc: Remove volume zigbee2mqtt-volume-data
+    cmds:
+      - {task: volume-remove, vars: {v: 'zigbee2mqtt-volume-data'}}
+  zigbee2mqtt-volume-data-inspect:
+    desc: Inspect volume zigbee2mqtt-volume-data
+    cmds:
+      - {task: volume-inspect, vars: {v: 'zigbee2mqtt-volume-data'}}
+  zigbee2mqtt-volume-data-backup:
+    desc: Backup volume zigbee2mqtt-volume-data
+    cmds:
+      - {task: volume-backup, vars: {v: 'zigbee2mqtt-volume-data'}}
+  zigbee2mqtt-volume-data-backup-and-tar:
+    desc: Backup and tar volume zigbee2mqtt-volume-data
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'zigbee2mqtt-volume-data'}}
   docker-net-create:
     desc: Create network docker-net
     cmds:

@@ -1,0 +1,30 @@
+services:
+ mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto
+    restart: unless-stopped
+    networks:
+      - docker-net
+    user: "1883"
+    ports:
+      - ${PORT_MOSQUITTO_MQTT}:1883 # Default MQTT port
+      - ${PORT_MOSQUITTO_MQTTS}:8883 # Default encrypted MQTT over TLS (MQTTS)
+      - ${PORT_MOSQUITTO_WEBSOCKETS}:9001 # WebSockets port
+      - ${PORT_MOSQUITTO_SECURE_WEBSOCKETS}:8081 # Default secure WebSocket (wss) connection port
+    volumes:
+      - mosquitto-volume-data:/mosquitto/data
+      - mosquitto-volume-log:/mosquitto/log
+      - mosquitto-volume-config:/mosquitto/config
+
+volumes:
+  mosquitto-volume-data:
+    external: true
+  mosquitto-volume-log:
+    external: true
+  mosquitto-volume-config:
+    external: true
+
+
+networks:
+  docker-net:
+    external: true

@@ -1,17 +1,14 @@
 services:
-  # Defines the Nextcloud service
-  nextcloud:
+  homeassistant:
     image:  ghcr.io/home-assistant/home-assistant:stable
     container_name: homeassistant
     restart: unless-stopped
     stop_grace_period: 60s
     network_mode: host
-    # networks:
-    #   - docker-net
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
-      - TZ=UTC
+      - TZ=${TZ}
     healthcheck:
       test:
         - CMD-SHELL
@@ -23,14 +20,10 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      # To have the same time as the host
       - /etc/localtime:/etc/timezone:ro                                       # To have the same time as the host
-      - homeassistant-volume-config:/config                                          # Mounting the local homeassistant_config directory to /config inside the container
+      - homeassistant-volume-config:/config                                   
       - /run/dbus:/run/dbus:ro                                                # Mounting the local /run/dbus to /run/dbus inside the container
     ports:
       - ${PORT_HOMEASSISTANT}:${PORT_HOMEASSISTANT}
-
-# networks:
-#   docker-net:
-#     external: true
 
 volumes:
   homeassistant-volume-config:

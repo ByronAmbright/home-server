@@ -20,11 +20,12 @@ vars:
   VPN_SERVICES: gluetun
   FINANCE_SERVICES: actual fireflyiii
   UTIL_SERVICES: speedtest-tracker speedtest-tracker-vpn
-  OTHER_SERVICES: personal-website bookstack nextcloud minecraft homeassistant
+  IOT_SERVICES: homeassistant mosquitto zigbee2mqtt zigbee2mqttassistant influxdb matter
+  OTHER_SERVICES: personal-website bookstack nextcloud minecraft grafana
   SERVICES_UNDER_VPN: jellyseerr radarr sonarr prowlarr bazarr flaresolverr qbittorrent speedtest-tracker-vpn
   ALL_SERVICES: >-
     {{.ADMIN_SERVICES}} {{.MEDIA_SERVICES}} {{.TORRENT_SERVICES}} {{.VPN_SERVICES}}
-    {{.FINANCE_SERVICES}} {{.UTIL_SERVICES}} {{.OTHER_SERVICES}}
+    {{.IOT_SERVICES}} {{.FINANCE_SERVICES}} {{.UTIL_SERVICES}} {{.OTHER_SERVICES}}
 
   # Volumes declared in the docker compose files.
   VOLUMES:

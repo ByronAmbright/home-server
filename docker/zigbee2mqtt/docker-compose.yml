@@ -1,0 +1,27 @@
+services:
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: ghcr.io/koenkk/zigbee2mqtt:latest
+    restart: unless-stopped
+    networks:
+      - docker-net
+    ports:
+      - ${PORT_ZIGBEE2MQTT}:8080
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host
+      - /etc/localtime:/etc/timezone:ro                                       #To have the same time as the host
+      - zigbee2mqtt-volume-data:/app/data
+      - /run/udev:/run/udev:ro
+    devices:
+      #  stick settings
+      - /dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_0c6f24221f8cf011a4e02cb9d9065118-if00-port0:/dev/ttyACM0
+
+volumes:
+   zigbee2mqtt-volume-data:
+    external: true
+
+networks:
+  docker-net:
+    external: true
