@@ -1,0 +1,79 @@
+# Local LLMs. Ollama has no authentication, so it is published on the server's localhost only and sits on
+# its own network: reach it from another machine with an SSH tunnel (see the README), never a public port.
+services:
+  ollama:
+    profiles: [ai, autostart]
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    networks:
+      - ollama-internal
+    environment:
+      - TZ=${TZ}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Unload an idle model after 15 minutes, so its VRAM goes back to Jellyfin's transcoding
+      - OLLAMA_KEEP_ALIVE=15m
+      # Default context window for every model; a client can still ask for more with num_ctx.
+      # 32K (32768) fits a few files plus the conversation. Claude Code needs 64K (65536)
+      # Drop default from 32K to 16K so 12GB models stay 100% in your 14GB VRAM.
+      # Clients (like Claude Code) can still request 32K-64K per-request when needed.
+      - OLLAMA_CONTEXT_LENGTH=16384
+      # - OLLAMA_CONTEXT_LENGTH=32768
+      # Flash attention is faster and lets the context cache be stored at 8 bits, half the memory of 16
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_KV_CACHE_TYPE=q8_0
+      # - OLLAMA_KV_CACHE_TYPE=q4_0
+      # One request at a time: every parallel slot reserves a full context cache of its own
+      - OLLAMA_NUM_PARALLEL=1
+      # Keep up to two models loaded (e.g. a small fast one and a 30B one) when they fit
+      - OLLAMA_MAX_LOADED_MODELS=1
+      # Pin layer scheduling overhead so Ollama doesn't under-allocate the 8GB card
+      - OLLAMA_SCHED_SPREAD=0
+      # - OLLAMA_GPU_OVERHEAD=268435456 # reserve 256MB/card so the 3050 doesn't OOM
+      # - OLLAMA_DEBUG=1
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+            # GPU 0: NVIDIA GeForce RTX 2080 (UUID: GPU-6fa256b6-5446-84a7-0885-2ae10967e51f)
+            # GPU 1: NVIDIA GeForce RTX 3050 (UUID: GPU-61fbca4a-b567-e2d3-039d-541bfce69e59)
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ollama-volume-models:/root/.ollama
+    ports:
+      - ${PORT_OLLAMA}:11434
+
+  open-webui:
+    profiles: [ai, autostart]
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    networks:
+      - docker-net
+      - ollama-internal
+    environment:
+      - TZ=${TZ}
+      - OLLAMA_BASE_URL=http://localhost:11434
+    volumes:
+      - open-webui-volume-data:/app/backend/data
+    ports:
+      - ${PORT_OPEN_WEBUI}:8080
+
+volumes:
+  ollama-volume-models:
+    external: true
+  open-webui-volume-data:
+    external: true
+
+networks:
+  docker-net:
+    external: true
+  ollama-internal:
+    name: ollama-internal
+    driver: bridge

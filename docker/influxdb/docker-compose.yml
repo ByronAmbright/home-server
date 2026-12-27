@@ -19,7 +19,7 @@ services:
 
   telegraf:
     profiles: [iot, autostart]
-    image: telegraf:1
+    image: telegraf:1.40.3
     container_name: telegraf
     restart: unless-stopped
     depends_on:

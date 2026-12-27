@@ -178,6 +178,22 @@ tasks:
       - echo "Backing up InfluxDB"
       - docker exec influxdb sh -c 'influx backup "/backups/$(date +%F_%H%M%S)" -t "$DOCKER_INFLUXDB_INIT_ADMIN_TOKEN"'
 
+  mosquitto-passwd:
+    desc: Add Mosquitto user u=<user name>, or change its password (prompts for the password)
+    requires: {vars: [u]}
+    interactive: true
+    cmds:
+      - echo "Setting the Mosquitto password of user{{":"}} {{.u}}"
+      # Works whether or not Mosquitto is running: the password file lives in the config volume.
+      # -c creates the file on first use. Mosquitto runs as 1883 and wants the file private to it.
+      - >-
+        docker run --rm -it -v mosquitto-volume-config:/mosquitto/config {{.MOSQUITTO_IMAGE}}
+        sh -c 'f=/mosquitto/config/passwd;
+        if [ -f "$f" ]; then mosquitto_passwd "$f" "$1"; else mosquitto_passwd -c "$f" "$1"; fi
+        && chown 1883:1883 "$f" && chmod 0600 "$f"' sh {{shellQuote .u}}
+      # Mosquitto rereads the password file on SIGHUP, so a running broker needs no restart.
+      - docker kill -s HUP mosquitto >/dev/null 2>&1 && echo "Reloaded the running Mosquitto" || true
+
   network-create:
     desc: Create n=<network name> network
     requires: {vars: [n]}

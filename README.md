@@ -96,6 +96,7 @@ running, and waits until it is healthy.
 | `docker-vpn-net` | gluetun, and Nginx Proxy Manager so it can reach the services behind the VPN |
 | `bookstack-internal`, `nextcloud-network-internal`, `firefly_iii` | Each app and its own database only |
 | `telegraf-docker-socket` | Telegraf and its read-only Docker socket proxy only |
+| `ollama-internal` | Ollama and Open WebUI only. Ollama has no authentication, so nothing else can reach it |
 
 Home Assistant and the Matter server use host networking, which Home Assistant needs for device discovery.
 

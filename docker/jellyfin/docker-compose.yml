@@ -20,7 +20,8 @@ services:
         reservations:
           devices:
             - driver: nvidia
-              count: all
+              # GPU 1: NVIDIA GeForce RTX 3050 (UUID: GPU-61fbca4a-b567-e2d3-039d-541bfce69e59)
+              device_ids: ['GPU-61fbca4a-b567-e2d3-039d-541bfce69e59']
               capabilities: [gpu]
     volumes:
       - /etc/localtime:/etc/localtime:ro                                      #To have the same time as the host

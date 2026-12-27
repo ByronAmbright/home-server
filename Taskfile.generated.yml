@@ -578,6 +578,38 @@ tasks:
     desc: Shell into nginx-proxy-manager
     cmds:
       - {task: debug, vars: {c: 'nginx-proxy-manager'}}
+  ollama-up:
+    desc: Start ollama
+    cmds:
+      - {task: up, vars: {c: 'ollama'}}
+  ollama-down:
+    desc: Stop ollama
+    cmds:
+      - {task: down, vars: {c: 'ollama'}}
+  ollama-pull:
+    desc: Pull ollama images
+    cmds:
+      - {task: pull, vars: {c: 'ollama'}}
+  ollama-log:
+    desc: Show ollama logs
+    cmds:
+      - {task: logs, vars: {c: 'ollama'}}
+  ollama-status:
+    desc: Show ollama status
+    cmds:
+      - {task: status, vars: {c: 'ollama'}}
+  ollama-restart:
+    desc: Recreate ollama
+    cmds:
+      - {task: restart, vars: {c: 'ollama'}}
+  ollama-update-and-restart:
+    desc: Pull and recreate ollama
+    cmds:
+      - {task: update-and-restart, vars: {c: 'ollama'}}
+  ollama-debug:
+    desc: Shell into ollama
+    cmds:
+      - {task: debug, vars: {c: 'ollama'}}
   personal-website-up:
     desc: Start personal-website
     cmds:
@@ -890,6 +922,34 @@ tasks:
     desc: Pull and recreate the admin group
     cmds:
       - {task: update-and-restart, vars: {g: 'admin'}}
+  ai-up:
+    desc: Start the ai group
+    cmds:
+      - {task: up, vars: {g: 'ai'}}
+  ai-down:
+    desc: Stop the ai group
+    cmds:
+      - {task: down, vars: {g: 'ai'}}
+  ai-pull:
+    desc: Pull the ai group images
+    cmds:
+      - {task: pull, vars: {g: 'ai'}}
+  ai-log:
+    desc: Show the ai group logs
+    cmds:
+      - {task: logs, vars: {g: 'ai'}}
+  ai-status:
+    desc: Show the ai group status
+    cmds:
+      - {task: status, vars: {g: 'ai'}}
+  ai-restart:
+    desc: Recreate the ai group
+    cmds:
+      - {task: restart, vars: {g: 'ai'}}
+  ai-update-and-restart:
+    desc: Pull and recreate the ai group
+    cmds:
+      - {task: update-and-restart, vars: {g: 'ai'}}
   autostart-up:
     desc: Start the autostart group
     cmds:
@@ -1682,6 +1742,46 @@ tasks:
     desc: Backup and tar volume nginx-proxy-manager-volume-config
     cmds:
       - {task: volume-backup-and-tar, vars: {v: 'nginx-proxy-manager-volume-config'}}
+  ollama-volume-models-create:
+    desc: Create volume ollama-volume-models
+    cmds:
+      - {task: volume-create, vars: {v: 'ollama-volume-models'}}
+  ollama-volume-models-remove:
+    desc: Remove volume ollama-volume-models
+    cmds:
+      - {task: volume-remove, vars: {v: 'ollama-volume-models'}}
+  ollama-volume-models-inspect:
+    desc: Inspect volume ollama-volume-models
+    cmds:
+      - {task: volume-inspect, vars: {v: 'ollama-volume-models'}}
+  ollama-volume-models-backup:
+    desc: Backup volume ollama-volume-models
+    cmds:
+      - {task: volume-backup, vars: {v: 'ollama-volume-models'}}
+  ollama-volume-models-backup-and-tar:
+    desc: Backup and tar volume ollama-volume-models
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'ollama-volume-models'}}
+  open-webui-volume-data-create:
+    desc: Create volume open-webui-volume-data
+    cmds:
+      - {task: volume-create, vars: {v: 'open-webui-volume-data'}}
+  open-webui-volume-data-remove:
+    desc: Remove volume open-webui-volume-data
+    cmds:
+      - {task: volume-remove, vars: {v: 'open-webui-volume-data'}}
+  open-webui-volume-data-inspect:
+    desc: Inspect volume open-webui-volume-data
+    cmds:
+      - {task: volume-inspect, vars: {v: 'open-webui-volume-data'}}
+  open-webui-volume-data-backup:
+    desc: Backup volume open-webui-volume-data
+    cmds:
+      - {task: volume-backup, vars: {v: 'open-webui-volume-data'}}
+  open-webui-volume-data-backup-and-tar:
+    desc: Backup and tar volume open-webui-volume-data
+    cmds:
+      - {task: volume-backup-and-tar, vars: {v: 'open-webui-volume-data'}}
   portainer-volume-config-create:
     desc: Create volume portainer-volume-config
     cmds:

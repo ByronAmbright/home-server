@@ -22,6 +22,7 @@ include:
   - docker/mosquitto/docker-compose.yml
   - docker/nextcloud/docker-compose.yml
   - docker/nginx-proxy-manager/docker-compose.yml
+  - docker/ollama/docker-compose.yml
   - docker/personal-website/docker-compose.yml
   - docker/portainer/docker-compose.yml
   - docker/prowlarr/docker-compose.yml
